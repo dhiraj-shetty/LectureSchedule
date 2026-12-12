@@ -1,404 +1,61 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Mahabaleshwar &amp; Tapola Itinerary</title>
-
-  <!-- Google Fonts: Inter -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
-
-  <!-- Tailwind CSS -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
-          },
-          colors: {
-            forest: {
-              50: '#f3f7f4',
-              100: '#e2ece5',
-              200: '#c6dacd',
-              600: '#2f5d43',
-              700: '#254b36',
-              800: '#1d3c2b',
-              900: '#162d21',
-            },
-            stonewarm: {
-              50: '#faf9f6',
-              100: '#f3f0ea',
-              200: '#e5e0d5',
-              300: '#d4ccbc',
-              700: '#57534e',
-              800: '#3f3b36',
-              900: '#262320',
-            },
-          },
-        },
-      },
-    };
-  </script>
-
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mahabaleshwar &amp; Tapola Travel Itinerary</title>
   <style>
-    /* Fallback gradients when an external photo fails to load */
-    .fallback-backwaters {
-      background: linear-gradient(135deg, #2b5876 0%, #4e4376 100%);
-    }
-    .fallback-viewpoint {
-      background: linear-gradient(135deg, #2c5364 0%, #203a43 50%, #1d3c2b 100%);
-    }
-    .fallback-lake {
-      background: linear-gradient(135deg, #1f4e5f 0%, #3a7ca5 100%);
-    }
-    .fallback-temple {
-      background: linear-gradient(135deg, #6b4f3b 0%, #9c7a54 100%);
-    }
-    .fallback-fort {
-      background: linear-gradient(135deg, #4b5548 0%, #7d6b57 100%);
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
     }
 
-    /* Clean print styling */
-    @media print {
-      body {
-        background: #ffffff !important;
-        color: #111827 !important;
-      }
-      .no-print {
-        display: none !important;
-      }
-      .print-break-avoid {
-        break-inside: avoid;
-        page-break-inside: avoid;
-      }
-      .day-section {
-        display: block !important;
-      }
-      header {
-        border-bottom: 1px solid #d4ccbc !important;
-        box-shadow: none !important;
-      }
-      .spot-card {
-        border: 1px solid #d4ccbc !important;
-        box-shadow: none !important;
-      }
-    }
-  </style>
-</head>
-<body class="bg-stonewarm-50 text-stonewarm-900 font-sans antialiased min-h-screen flex flex-col">
-
-  <!-- Header -->
-  <header class="bg-forest-900 text-stonewarm-50 border-b border-forest-800">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
-      <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-4">
-        <div>
-          <p class="text-xs sm:text-sm uppercase tracking-widest text-forest-200 font-medium mb-2">
-            31 December 2026 &ndash; 1 January 2027
-          </p>
-          <h1 class="text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-white">
-            Mahabaleshwar &amp; Tapola Itinerary
-          </h1>
-          <p class="mt-2.5 text-sm sm:text-base text-forest-100">
-            Base Stay:
-            <a
-              href="https://kabilaagrotourism.com/"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="underline underline-offset-4 decoration-forest-200 hover:text-white transition-colors font-medium"
-            >
-              Kabila Agro Tourism Resort
-            </a>
-            <span class="text-forest-200">&middot; Tapola Road, Mahabaleshwar</span>
-          </p>
-        </div>
-
-        <!-- Visited progress indicator -->
-        <div class="no-print flex items-center gap-3 bg-forest-800/80 border border-forest-700 rounded-xl px-4 py-2.5 self-start md:self-auto">
-          <span class="text-xs font-medium text-forest-200 uppercase tracking-wider">Visited</span>
-          <span id="visited-counter" class="text-sm font-semibold text-white">0 / 10</span>
-        </div>
-      </div>
-    </div>
-  </header>
-
-  <!-- Filter & Action Bar -->
-  <div class="no-print sticky top-0 z-20 bg-stonewarm-50/95 backdrop-blur border-b border-stonewarm-200">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex flex-wrap items-center justify-between gap-3">
-      <!-- Day Filter Tabs -->
-      <nav aria-label="Filter itinerary by day" class="flex flex-wrap items-center gap-2">
-        <button
-          type="button"
-          data-filter="all"
-          class="filter-tab px-4 py-2 rounded-lg text-sm font-medium transition-colors bg-forest-700 text-white"
-        >
-          All Days
-        </button>
-        <button
-          type="button"
-          data-filter="day1"
-          class="filter-tab px-4 py-2 rounded-lg text-sm font-medium transition-colors bg-stonewarm-100 text-stonewarm-800 hover:bg-stonewarm-200"
-        >
-          31 Dec 2026
-        </button>
-        <button
-          type="button"
-          data-filter="day2"
-          class="filter-tab px-4 py-2 rounded-lg text-sm font-medium transition-colors bg-stonewarm-100 text-stonewarm-800 hover:bg-stonewarm-200"
-        >
-          1 Jan 2027
-        </button>
-      </nav>
-
-      <!-- Print / Save PDF Button -->
-      <button
-        type="button"
-        id="print-btn"
-        class="inline-flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium bg-white border border-stonewarm-300 text-stonewarm-800 hover:bg-stonewarm-100 transition-colors shadow-sm"
-      >
-        <svg class="w-4 h-4 text-forest-700" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M6 9V2h12v7M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2M6 14h12v8H6v-8z" />
-        </svg>
-        Print / Save PDF
-      </button>
-    </div>
-  </div>
-
-  <!-- Main Content -->
-  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 space-y-12">
-    <div id="itinerary-container" class="space-y-12"></div>
-  </main>
-
-  <!-- Footer -->
-  <footer class="border-t border-stonewarm-200 bg-stonewarm-100/70 mt-12">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-stonewarm-700">
-      <p>Mahabaleshwar &amp; Tapola Family Itinerary &middot; Base: Kabila Agro Tourism Resort</p>
-      <p>Routes open directly in Google Maps from Kabila Agro Tourism Resort.</p>
-    </div>
-  </footer>
-
-  <script>
-    // Itinerary data structured by day
-    const ITINERARY_DAYS = [
-      {
-        id: 'day1',
-        label: 'Day 1',
-        date: '31 December 2026',
-        subtitle: 'Tapola & Mahabaleshwar Highlights',
-        stops: [
-          {
-            id: 'd1-s1',
-            stopNumber: 1,
-            name: 'Koyna Backwater At Tapola',
-            category: 'Backwaters',
-            fallbackClass: 'fallback-backwaters',
-            image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Tapola_Lake.jpg',
-            description: 'Calm expanse of the Shivsagar Lake formed by the Koyna Dam, known for boating and quiet waterside views.',
-            infoUrl: 'https://www.satara.gov.in/en/tourist-place/tapola/',
-            mapsUrl: 'https://www.google.com/maps/dir/KABILA+-+Agro+Tourism,+Kabila+Agro+Tourism+Zolachi+khind,+Paroth+gaon,+at+post+taldeo,+Tapola+Road,+Mahabaleshwar,+Maharashtra,+India/Koyna+Backwater+At+Tapola,+QP5X%2BJ24+Shivajisagar+Lake,+Furus,+Maharashtra,+India/data=!4m14!4m13!1m5!1m1!19sChIJk5h3UuNvwjsRKN1Zjk1CCYg!2m2!1d73.6597328!2d17.8605193!1m5!1m1!19sChIJX4HUeaBswjsRwMfM6RKARMk!2m2!1d73.7475917!2d17.7590208!3e0?entry=gemini&utm_source=gemini&utm_campaign=gem-default',
-          },
-          {
-            id: 'd1-s2',
-            stopNumber: 2,
-            name: 'Babington Point',
-            category: 'Viewpoint',
-            fallbackClass: 'fallback-viewpoint',
-            image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Babington_Point,_Mahabaleshwar.jpg',
-            description: 'Hilltop lookout along Tapola Road overlooking the Koyna Valley and forested ridges.',
-            mapsUrl: 'https://www.google.com/maps/dir/KABILA+-+Agro+Tourism,+Kabila+Agro+Tourism+Zolachi+khind,+Paroth+gaon,+at+post+taldeo,+Tapola+Road,+Mahabaleshwar,+Maharashtra,+India/Babington+Point,+WM54%2BGGR,+Tapola+Road,+Mahabaleshwar,+Maharashtra,+India/data=!4m14!4m13!1m5!1m1!19sChIJk5h3UuNvwjsRKN1Zjk1CCYg!2m2!1d73.6597328!2d17.8605193!1m5!1m1!19sChIJMzYcfP5vwjsRBbowKT1RDBc!2m2!1d73.6562598!2d17.908856099999998!3e0?entry=gemini&utm_source=gemini&utm_campaign=gem-default',
-          },
-          {
-            id: 'd1-s3',
-            stopNumber: 3,
-            name: 'Venna Lake',
-            category: 'Lake',
-            fallbackClass: 'fallback-lake',
-            image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Venna_Lake,_Mahabaleshwar.jpg',
-            description: 'Man-made lake built in 1942, offering rowboats, paddle boats, horse rides, and local snack stalls along the promenade.',
-            mapsUrl: 'https://www.google.com/maps/dir/KABILA+-+Agro+Tourism,+Kabila+Agro+Tourism+Zolachi+khind,+Paroth+gaon,+at+post+taldeo,+Tapola+Road,+Mahabaleshwar,+Maharashtra,+India/Venna+Lake/data=!4m14!4m13!1m5!1m1!19sChIJk5h3UuNvwjsRKN1Zjk1CCYg!2m2!1d73.6597328!2d17.8605193!1m5!1m1!19sChIJeWKOnkhlwjsROHNnpUwLAhw!2m2!1d73.665026!2d17.9340091!3e0?entry=gemini&utm_source=gemini&utm_campaign=gem-default',
-          },
-          {
-            id: 'd1-s4',
-            stopNumber: 4,
-            name: "Kate's Point",
-            category: 'Viewpoint',
-            fallbackClass: 'fallback-viewpoint',
-            image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Kates_Point,_Mahabaleshwar.jpg',
-            description: "Elevated mountain terrace overlooking the Krishna Valley, Dhom Dam backwaters, and nearby Elephant's Head rock formation.",
-            mapsUrl: 'https://www.google.com/maps/dir/KABILA+-+Agro+Tourism,+Kabila+Agro+Tourism+Zolachi+khind,+Paroth+gaon,+at+post+taldeo,+Tapola+Road,+Mahabaleshwar,+Maharashtra,+India/Kates+Point,+Mahabaleshwar,+Maharashtra,+India/data=!4m14!4m13!1m5!1m1!19sChIJk5h3UuNvwjsRKN1Zjk1CCYg!2m2!1d73.6597328!2d17.8605193!1m5!1m1!19sChIJ1Z9OC6JlwjsRsZTl15LYa90!2m2!1d73.70797309999999!2d17.9415142!3e0?entry=gemini&utm_source=gemini&utm_campaign=gem-default',
-          },
-          {
-            id: 'd1-s5',
-            stopNumber: 5,
-            name: 'Mumbai Sunset Point',
-            category: 'Viewpoint',
-            fallbackClass: 'fallback-viewpoint',
-            image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Bombay_Point,_Mahabaleshwar.jpg',
-            description: 'Historic western-facing ridge known for unobstructed views across the Sahyadri hills and Pratapgad in the distance.',
-            mapsUrl: 'https://www.google.com/maps/dir/KABILA+-+Agro+Tourism,+Kabila+Agro+Tourism+Zolachi+khind,+Paroth+gaon,+at+post+taldeo,+Tapola+Road,+Mahabaleshwar,+Maharashtra,+India/Mumbai+Sunset+Point,+WJ8M%2BJ2V,+Mahabaleshwar,+Maharashtra,+India/data=!4m14!4m13!1m5!1m1!19sChIJk5h3UuNvwjsRKN1Zjk1CCYg!2m2!1d73.6597328!2d17.8605193!1m5!1m1!19sChIJ24vMDKF6wjsRsNQ7f6GDjOc!2m2!1d73.6325457!2d17.916611!3e0?entry=gemini&utm_source=gemini&utm_campaign=gem-default',
-          },
-        ],
-      },
-      {
-        id: 'day2',
-        label: 'Day 2',
-        date: '1 January 2027',
-        subtitle: 'Old Mahabaleshwar & Pratapgad',
-        stops: [
-          {
-            id: 'd2-s1',
-            stopNumber: 1,
-            name: 'Mahabaleshwar Temple',
-            category: 'Temple',
-            fallbackClass: 'fallback-temple',
-            image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Mahabaleshwar_Temple.jpg',
-            description: 'Historic stone shrine in Old Mahabaleshwar dedicated to Lord Shiva, built in traditional Hemadpanthi architecture.',
-            mapsUrl: 'https://www.google.com/maps/dir/KABILA+-+Agro+Tourism,+Kabila+Agro+Tourism+Zolachi+khind,+Paroth+gaon,+at+post+taldeo,+Tapola+Road,+Mahabaleshwar,+Maharashtra,+India/Mahabaleshwar+Temple,+XM77%2BQ5Q,+Old+Mahabaleshwar,+Maharashtra,+India/data=!4m14!4m13!1m5!1m1!19sChIJk5h3UuNvwjsRKN1Zjk1CCYg!2m2!1d73.6597328!2d17.8605193!1m5!1m1!19sChIJ3bxSpSdlwjsRU4zwOv67Wcs!2m2!1d73.6629086!2d17.9644628!3e0?entry=gemini&utm_source=gemini&utm_campaign=gem-default',
-          },
-          {
-            id: 'd2-s2',
-            stopNumber: 2,
-            name: 'Shri Panchganga Temple',
-            category: 'Temple',
-            fallbackClass: 'fallback-temple',
-            image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Panchganga_Temple,_Mahabaleshwar.jpg',
-            description: 'Ancient temple marking the convergence point of five rivers—Krishna, Venna, Savitri, Koyna, and Gayatri.',
-            mapsUrl: 'https://www.google.com/maps/dir/KABILA+-+Agro+Tourism,+Kabila+Agro+Tourism+Zolachi+khind,+Paroth+gaon,+at+post+taldeo,+Tapola+Road,+Mahabaleshwar,+Maharashtra,+India/Shri+Panchganga+temple,+XM76%2BJQ6,+Satara+Road,+Mahabaleshwar,+Maharashtra,+India/data=!4m14!4m13!1m5!1m1!19sChIJk5h3UuNvwjsRKN1Zjk1CCYg!2m2!1d73.6597328!2d17.8605193!1m5!1m1!19sChIJ-eREWmtlwjsRLMqzMzJZGfU!2m2!1d73.6618914!2d17.9640332!3e0?entry=gemini&utm_source=gemini&utm_campaign=gem-default',
-          },
-          {
-            id: 'd2-s3',
-            stopNumber: 3,
-            name: 'Elphinstone Point',
-            category: 'Viewpoint',
-            fallbackClass: 'fallback-viewpoint',
-            image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Elphinstone_Point,_Mahabaleshwar.jpg',
-            description: 'High-altitude overlook offering wide views of the Koyna Valley, Savitri River ravine, and surrounding Western Ghats plateaus.',
-            mapsUrl: 'https://www.google.com/maps/dir/KABILA+-+Agro+Tourism,+Kabila+Agro+Tourism+Zolachi+khind,+Paroth+gaon,+at+post+taldeo,+Tapola+Road,+Mahabaleshwar,+Maharashtra,+India/Elphinstone+Point,+XJ7H%2BH35,+Satara,+Maharashtra,+India/data=!4m14!4m13!1m5!1m1!19sChIJk5h3UuNvwjsRKN1Zjk1CCYg!2m2!1d73.6597328!2d17.8605193!1m5!1m1!19sChIJCQFv3Bh7wjsRquwMB6BPkmc!2m2!1d73.6277203!2d17.9638816!3e0?entry=gemini&utm_source=gemini&utm_campaign=gem-default',
-          },
-          {
-            id: 'd2-s4',
-            stopNumber: 4,
-            name: "Arthur's Seat",
-            category: 'Viewpoint',
-            fallbackClass: 'fallback-viewpoint',
-            image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Arthur%27s_Seat_Point,_Mahabaleshwar.jpg',
-            description: 'Cliffside viewpoint separating the Konkan and Deccan regions, overlooking deep valleys and the Savitri River.',
-            mapsUrl: 'https://www.google.com/maps/dir/KABILA+-+Agro+Tourism,+Kabila+Agro+Tourism+Zolachi+khind,+Paroth+gaon,+at+post+taldeo,+Tapola+Road,+Mahabaleshwar,+Maharashtra,+India/Arthur\'s+Seat,+Wai,+Maharashtra,+India/data=!4m14!4m13!1m5!1m1!19sChIJk5h3UuNvwjsRKN1Zjk1CCYg!2m2!1d73.6597328!2d17.8605193!1m5!1m1!19sChIJS1hP3Th7wjsRhjq3q1LfgLM!2m2!1d73.6372979!2d17.9807113!3e0?entry=gemini&utm_source=gemini&utm_campaign=gem-default',
-          },
-          {
-            id: 'd2-s5',
-            stopNumber: 5,
-            name: 'Pratapgad Fort',
-            category: 'Heritage Fort',
-            fallbackClass: 'fallback-fort',
-            image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Pratapgad_The_Fort_of_Valour.jpg',
-            description: '17th-century Maratha hilltop fort commissioned by Chhatrapati Shivaji Maharaj, featuring bastions, the Bhavani Temple, and UNESCO World Heritage recognition under the Maratha Military Landscapes of India.',
-            mapsUrl: 'https://www.google.com/maps/dir/KABILA+-+Agro+Tourism,+Kabila+Agro+Tourism+Zolachi+khind,+Paroth+gaon,+at+post+taldeo,+Tapola+Road,+Mahabaleshwar,+Maharashtra,+India/Pratapgad+Fort,+Mahabaleshwar,+Maharashtra,+India/data=!4m14!4m13!1m5!1m1!19sChIJk5h3UuNvwjsRKN1Zjk1CCYg!2m2!1d73.6597328!2d17.8605193!1m5!1m1!19sChIJ8fl6xY-7wjsR62Y2qg1_zQA!2m2!1d73.578200799999991!2d17.9371187!3e0?entry=gemini&utm_source=gemini&utm_campaign=gem-default',
-          },
-        ],
-      },
-    ];
-
-    const STORAGE_KEY = 'kabila_itinerary_visited_v1';
-
-    // Load saved visited state from localStorage
-    function loadVisitedState() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        return raw ? JSON.parse(raw) : {};
-      } catch (err) {
-        return {};
-      }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: #f4f6f4;
+      color: #222;
+      line-height: 1.5;
     }
 
-    // Save visited state to localStorage
-    function saveVisitedState(state) {
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-      } catch (err) {
-        // Ignore storage quota or privacy mode errors
-      }
+    header {
+      background-color: #234d36;
+      color: #ffffff;
+      padding: 2rem 1rem;
+      text-align: center;
     }
 
-    const visitedState = loadVisitedState();
-    let activeFilter = 'all';
-
-    // Update visited counter in header
-    function updateVisitedCounter() {
-      const totalStops = ITINERARY_DAYS.reduce((sum, d) => sum + d.stops.length, 0);
-      const visitedCount = Object.values(visitedState).filter(Boolean).length;
-      const counterEl = document.getElementById('visited-counter');
-      if (counterEl) {
-        counterEl.textContent = `${visitedCount} / ${totalStops}`;
-      }
+    header h1 {
+      font-size: 1.75rem;
+      margin-bottom: 0.4rem;
     }
 
-    // Handle image load error by hiding broken img and revealing fallback gradient
-    function handleImageError(imgEl) {
-      imgEl.style.display = 'none';
-      const fallbackLabel = imgEl.parentElement.querySelector('.fallback-label');
-      if (fallbackLabel) {
-        fallbackLabel.classList.remove('hidden');
-      }
+    header p {
+      font-size: 0.95rem;
+      opacity: 0.9;
     }
 
-    // Render itinerary sections and cards
-    function renderItinerary() {
-      const container = document.getElementById('itinerary-container');
-      container.innerHTML = '';
-
-      ITINERARY_DAYS.forEach((day) => {
-        const isVisible = activeFilter === 'all' || activeFilter === day.id;
-        const section = document.createElement('section');
-        section.className = `day-section ${isVisible ? 'block' : 'hidden'}`;
-        section.dataset.dayId = day.id;
-
-        section.innerHTML = `
-          <div class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between border-b border-stonewarm-200 pb-3 mb-6 gap-1">
-            <div>
-              <span class="text-xs font-semibold uppercase tracking-wider text-forest-700">${day.label}</span>
-              <h2 class="text-xl sm:text-2xl font-bold text-stonewarm-900 mt-0.5">${day.date}</h2>
-            </div>
-            <p class="text-sm font-medium text-stonewarm-700">${day.subtitle}</p>
-          </div>
-          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            ${day.stops.map((stop) => createStopCardHTML(stop)).join('')}
-          </div>
-        `;
-
-        container.appendChild(section);
-      });
-
-      // Attach checkbox listeners
-      container.querySelectorAll('.visited-checkbox').forEach((checkbox) => {
-        checkbox.addEventListener('change', (e) => {
-          const stopId = e.target.dataset.stopId;
-          visitedState[stopId] = e.target.checked;
-          saveVisitedState(visitedState);
-          updateVisitedCounter();
-
-          const card = e.target.closest('.spot-card');
-          if (card) {
-            card.classList.toggle('opacity-80', e.target.checked);
-            card.classList.toggle('ring-1', e.target.checked);
-            card.classList.toggle('ring-forest-600/40', e.target.checked);
-          }
-        });
-      });
-
-      updateVisitedCounter();
+    main {
+      max-width: 820px;
+      margin: 1.5rem auto 3rem;
+      padding: 0 1rem;
     }
 
-    // Build HTML for a single attraction card
-    function createStopCardHTML(stop) {
-      const isVisited = Boolean(visitedState[stop.id]);
-      const infoLinkHTML = stop.infoUrl
-        ? `
-          <a
-            href="${stop.infoUrl}"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounde
+    .day-section {
+      margin-bottom: 2.25rem;
+    }
+
+    .day-heading {
+      font-size: 1.25rem;
+      color: #234d36;
+      border-bottom: 2px solid #c9d8ce;
+      padding-bottom: 0.4rem;
+      margin-bottom: 1rem;
+    }
+
+    .spot-list {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.9rem;
+    }
+    
