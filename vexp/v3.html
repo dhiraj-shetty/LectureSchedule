@@ -1,0 +1,1027 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Automatic Verification &amp; Explanation in VS Code with vexp.dev MCP (v2 — Founder-Verified)</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-alt: #f1f5f9;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --accent: #2563eb;
+      --accent-soft: #eff6ff;
+      --accent-border: #bfdbfe;
+      --emerald: #059669;
+      --emerald-soft: #ecfdf5;
+      --amber: #b45309;
+      --amber-soft: #fffbeb;
+      --slate-soft: #f8fafc;
+      --code-bg: #0f172a;
+      --code-bar: #1e293b;
+      --code-text: #e2e8f0;
+      --radius: 12px;
+      --shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 4px 16px rgba(15, 23, 42, 0.04);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      -webkit-text-size-adjust: 100%;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: clip;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 40px 24px 72px;
+    }
+
+    header.hero {
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 58%, #1d4ed8 100%);
+      color: #ffffff;
+      border-radius: 16px;
+      padding: 40px 36px;
+      margin-bottom: 26px;
+      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.14);
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.14);
+      color: #e2e8f0;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .badge.verified {
+      background: rgba(16, 185, 129, 0.22);
+      color: #d1fae5;
+      border-color: rgba(52, 211, 153, 0.45);
+    }
+
+    header.hero h1 {
+      margin: 0 0 12px;
+      font-size: clamp(1.45rem, 3.2vw, 2.2rem);
+      line-height: 1.24;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      overflow-wrap: break-word;
+    }
+
+    header.hero h1 code,
+    header.hero p code {
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      border-color: rgba(255, 255, 255, 0.22);
+    }
+
+    header.hero p {
+      margin: 0;
+      font-size: clamp(0.95rem, 2vw, 1.05rem);
+      color: #cbd5e1;
+      max-width: 780px;
+    }
+
+    nav.toc {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+    }
+
+    nav.toc a {
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--muted);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      border-radius: 999px;
+      min-height: 36px;
+      display: inline-flex;
+      align-items: center;
+      transition: border-color 0.15s ease, color 0.15s ease, background 0.15s ease;
+    }
+
+    nav.toc a:hover,
+    nav.toc a:focus-visible {
+      color: var(--accent);
+      border-color: var(--accent-border);
+      background: var(--accent-soft);
+      outline: none;
+    }
+
+    section.card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px 30px;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow);
+      scroll-margin-top: 16px;
+    }
+
+    h2 {
+      margin: 0 0 14px;
+      font-size: clamp(1.18rem, 2.5vw, 1.35rem);
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      color: var(--text);
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      line-height: 1.3;
+    }
+
+    h2 .num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 0.9rem;
+      font-weight: 700;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    h3 {
+      margin: 22px 0 10px;
+      font-size: 1.05rem;
+      font-weight: 650;
+      color: var(--text);
+    }
+
+    p {
+      margin: 0 0 12px;
+      color: var(--muted);
+      overflow-wrap: break-word;
+    }
+
+    ul {
+      margin: 8px 0 14px;
+      padding-left: 20px;
+      color: var(--muted);
+    }
+
+    li {
+      margin-bottom: 10px;
+      overflow-wrap: break-word;
+    }
+
+    li strong {
+      color: var(--text);
+    }
+
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+      font-size: 0.86em;
+      background: var(--surface-alt);
+      color: #0f172a;
+      padding: 2px 6px;
+      border-radius: 5px;
+      border: 1px solid var(--border);
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
+
+    .callout {
+      border-radius: 10px;
+      padding: 16px 18px;
+      margin: 16px 0;
+      border-left: 4px solid var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .callout.emerald {
+      border-left-color: var(--emerald);
+      background: var(--emerald-soft);
+    }
+
+    .callout.amber {
+      border-left-color: var(--amber);
+      background: var(--amber-soft);
+    }
+
+    .callout-title {
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 6px;
+      font-size: 0.96rem;
+      line-height: 1.35;
+    }
+
+    .callout p {
+      margin: 0;
+      font-size: 0.95rem;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      margin: 16px 0 6px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.94rem;
+    }
+
+    th {
+      text-align: left;
+      background: var(--surface-alt);
+      color: var(--text);
+      font-weight: 650;
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    td {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border);
+      color: var(--muted);
+      vertical-align: top;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    .pill {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 2px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .pill.green {
+      background: var(--emerald-soft);
+      color: var(--emerald);
+      border: 1px solid #a7f3d0;
+    }
+
+    .pill.amber {
+      background: var(--amber-soft);
+      color: var(--amber);
+      border: 1px solid #fde68a;
+    }
+
+    .pill.blue {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid var(--accent-border);
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+      margin-top: 16px;
+    }
+
+    .layer-box {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 18px;
+    }
+
+    .layer-tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      padding: 3px 8px;
+      border-radius: 6px;
+      margin-bottom: 8px;
+    }
+
+    .layer-box h3 {
+      margin: 0 0 8px;
+      font-size: 1rem;
+    }
+
+    .layer-box p {
+      font-size: 0.92rem;
+      margin: 0;
+    }
+
+    details {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      margin-top: 14px;
+      overflow: hidden;
+      background: var(--surface);
+    }
+
+    summary {
+      cursor: pointer;
+      padding: 14px 16px;
+      min-height: 48px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      background: var(--surface-alt);
+      color: var(--text);
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    summary::-webkit-details-marker {
+      display: none;
+    }
+
+    summary .summary-title {
+      flex: 1;
+      min-width: 0;
+      line-height: 1.4;
+    }
+
+    summary::after {
+      content: "Expand ▾";
+      font-size: 0.82rem;
+      color: var(--accent);
+      font-weight: 600;
+      flex-shrink: 0;
+      white-space: nowrap;
+    }
+
+    details[open] summary::after {
+      content: "Collapse ▴";
+    }
+
+    .code-container {
+      background: var(--code-bg);
+    }
+
+    .code-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 8px 14px;
+      background: var(--code-bar);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .code-label {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+      font-size: 0.78rem;
+      color: #94a3b8;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .copy-btn {
+      background: rgba(255, 255, 255, 0.12);
+      color: #f8fafc;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 6px;
+      padding: 6px 12px;
+      min-height: 32px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      flex-shrink: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .copy-btn:hover,
+    .copy-btn:active {
+      background: rgba(255, 255, 255, 0.24);
+    }
+
+    pre {
+      margin: 0;
+      padding: 16px;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      color: var(--code-text);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+      font-size: 0.84rem;
+      line-height: 1.55;
+    }
+
+    pre code {
+      background: transparent;
+      color: inherit;
+      padding: 0;
+      border: none;
+      font-size: inherit;
+      overflow-wrap: normal;
+      word-break: normal;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.88rem;
+      margin-top: 28px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+    }
+
+    /* Mobile optimizations */
+    @media (max-width: 640px) {
+      .container {
+        padding: 16px 14px 48px;
+      }
+
+      header.hero {
+        padding: 24px 18px;
+        border-radius: 14px;
+        margin-bottom: 18px;
+      }
+
+      .badge {
+        font-size: 11px;
+        padding: 3px 9px;
+      }
+
+      nav.toc {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        padding-bottom: 4px;
+        margin-bottom: 18px;
+        scrollbar-width: none;
+      }
+
+      nav.toc::-webkit-scrollbar {
+        display: none;
+      }
+
+      nav.toc a {
+        white-space: nowrap;
+        flex-shrink: 0;
+        padding: 8px 12px;
+        font-size: 0.84rem;
+      }
+
+      section.card {
+        padding: 20px 16px;
+        margin-bottom: 16px;
+        border-radius: 12px;
+      }
+
+      .callout {
+        padding: 14px;
+      }
+
+      .grid-3 {
+        grid-template-columns: 1fr;
+        gap: 12px;
+      }
+
+      .layer-box {
+        padding: 15px;
+      }
+
+      /* Convert tables into stacked cards on narrow screens */
+      .table-wrap {
+        border: none;
+        background: transparent;
+        overflow-x: visible;
+      }
+
+      table, thead, tbody, th, td, tr {
+        display: block;
+        width: 100%;
+      }
+
+      thead {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+      }
+
+      tbody tr {
+        background: var(--surface-alt);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 12px 14px;
+        margin-bottom: 12px;
+      }
+
+      tbody tr:last-child {
+        margin-bottom: 0;
+      }
+
+      tbody td {
+        border: none;
+        padding: 4px 0;
+        font-size: 0.92rem;
+      }
+
+      tbody td::before {
+        content: attr(data-label);
+        display: block;
+        font-size: 0.72rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        color: #64748b;
+        margin-bottom: 2px;
+      }
+
+      tbody td + td {
+        margin-top: 8px;
+        padding-top: 8px;
+        border-top: 1px dashed var(--border);
+      }
+
+      summary {
+        padding: 13px 14px;
+        font-size: 0.9rem;
+      }
+
+      pre {
+        padding: 14px 12px;
+        font-size: 0.78rem;
+      }
+
+      ul {
+        padding-left: 18px;
+      }
+    }
+
+    @media print {
+      body { background: #ffffff; }
+      .container { padding: 0; max-width: 100%; }
+      nav.toc, .copy-btn { display: none; }
+      section.card { box-shadow: none; break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="hero">
+      <div class="badge-row">
+        <span class="badge verified">Updated with Founder Feedback</span>
+        <span class="badge">VS Code + GitHub Copilot Business</span>
+        <span class="badge">Enterprise / Non-Git VCS</span>
+      </div>
+      <h1>Automatic Verification &amp; Explanation in VS Code Using <code>vexp.dev</code> MCP</h1>
+      <p>
+        Revised blueprint incorporating direct technical clarifications from the <code>vexp.dev</code> founder: built on the <strong>4 default exposed MCP tools</strong>, an on-demand <code>/teach</code> workflow, conditional high-precision gating, and accurate InfoSec &amp; non-Git VCS boundaries.
+      </p>
+    </header>
+
+    <nav class="toc" aria-label="Section navigation">
+      <a href="#roles">1. Split of Roles &amp; Privacy</a>
+      <a href="#tools">2. The 4 Default Tools</a>
+      <a href="#architecture">3. Automation Templates</a>
+      <a href="#guardrails">4. Non-Git &amp; InfoSec</a>
+      <a href="#roadmap">5. Agreed Roadmap</a>
+    </nav>
+
+    <section class="card" id="roles">
+      <h2><span class="num">1</span> <span>Split of Roles, Static Graph Limits &amp; Privacy Model</span></h2>
+      <p>
+        In IP-sensitive enterprise codebases, cloud &ldquo;teaching layer&rdquo; wrappers (such as Contral.ai) send prompts and code snippets to external model providers and require third-party cloud accounts. Pairing <strong>GitHub Copilot Business</strong> with <strong><code>vexp.dev</code> MCP</strong> splits responsibilities cleanly: <code>vexp</code> supplies deterministic, static facts from a local engine with no LLM inside, while Copilot writes the explanation inside your corporate boundary.
+      </p>
+
+      <div class="callout emerald">
+        <div class="callout-title">Accurate InfoSec Claim: &ldquo;Verifiable Facts&rdquo;, Not &ldquo;Proof&rdquo;</div>
+        <p>
+          <code>vexp</code>&rsquo;s graph is static, built with <code>tree-sitter</code> and import resolution. Everything <code>vexp</code> reports is real and checkable at a specific <code>file:line</code>. However, runtime-resolved calls (interface dispatch, reflection, DI containers, or string-built symbol names) can be invisible to static analysis. When <code>vexp</code> reports zero dependents, treat that as <em>no static dependents found</em>&mdash;not mathematical proof that none exist.
+        </p>
+      </div>
+
+      <ul>
+        <li><strong>Zero Code Egress:</strong> The index, dependency graph, and session memory live locally in <code>.vexp/</code> on your workstation. No source code, file paths, or repository names leave the machine.</li>
+        <li><strong>Minimal Network Footprint:</strong> The only outbound call <code>vexp</code> makes on its own is a daily license check-in (one HTTPS <code>POST</code> carrying the license key, an anonymous device ID, and version number).</li>
+        <li><strong>Air-Gap / Offline Switch:</strong> Setting <code>VEXP_OFFLINE=1</code> disables the check-in completely; a valid license key continues working for up to 30 days offline.</li>
+      </ul>
+    </section>
+
+    <section class="card" id="tools">
+      <h2><span class="num">2</span> <span>Build on the 4 Default Exposed <code>vexp</code> Tools</span></h2>
+      <p>
+        To avoid resending bloated tool schemas on every Copilot turn, <code>vexp</code> intentionally exposes <strong>only 4 tools</strong> to the agent by default. Granular tools (<code>get_impact_graph</code>, <code>search_logic_flow</code>, <code>get_session_context</code>, <code>search_memory</code>, <code>save_observation</code>) still exist server-side, but Copilot cannot call them unless explicitly enabled.
+      </p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Default Visible Tool</th>
+              <th>Non-Git Status</th>
+              <th>Role in Verification &amp; Explanation</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td data-label="Default Visible Tool"><code>run_pipeline</code></td>
+              <td data-label="Non-Git Status"><span class="pill green">Works Today</span></td>
+              <td data-label="Role">Primary workhorse. Runs context search, static impact, logic flow, and memory recall in <strong>one server-side call</strong>. Use the <code>&quot;modify&quot;</code> or <code>&quot;refactor&quot;</code> presets to get blast radius without burning 4 separate tool calls.</td>
+            </tr>
+            <tr>
+              <td data-label="Default Visible Tool"><code>get_skeleton</code></td>
+              <td data-label="Non-Git Status"><span class="pill green">Works Today</span></td>
+              <td data-label="Role">Returns file signatures, types, and docstrings without full function bodies so Copilot can explain module boundaries with minimal context.</td>
+            </tr>
+            <tr>
+              <td data-label="Default Visible Tool"><code>expand_vexp_ref</code></td>
+              <td data-label="Non-Git Status"><span class="pill green">Works Today</span></td>
+              <td data-label="Role">Expands compressed symbol or snippet references returned by <code>run_pipeline</code> when deeper line-level inspection is needed.</td>
+            </tr>
+            <tr>
+              <td data-label="Default Visible Tool"><code>verify_done</code></td>
+              <td data-label="Non-Git Status"><span class="pill amber">Needs Git Today</span></td>
+              <td data-label="Role">Mechanical completion gate (parse errors, broken imports, untouched dependents). Currently returns <em>&ldquo;verification unavailable: not a git repository&rdquo;</em> in non-Git workspaces; explicit file-list &amp; custom VCS support is on the roadmap.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout">
+        <div class="callout-title">Recommended Strategy vs. Escape Hatch</div>
+        <p>
+          <strong>Recommended:</strong> Author all Copilot prompts and custom agents directly around <code>run_pipeline</code> (<code>&quot;modify&quot;</code> / <code>&quot;refactor&quot;</code> presets) + <code>get_skeleton</code> + <code>expand_vexp_ref</code>. If you specifically need the hidden granular tools, add <code>&quot;VEXP_ALL_TOOLS&quot;: &quot;1&quot;</code> to your user-level <code>mcp.json</code> (which <code>vexp</code> leaves untouched in personal mode).
+        </p>
+      </div>
+    </section>
+
+    <section class="card" id="architecture">
+      <h2><span class="num">3</span> <span>Refined 3-Layer VS Code Workflow &amp; Ready-to-Use Templates</span></h2>
+      <p>
+        Production lessons from <code>vexp</code>&rsquo;s own Claude Code <code>Stop</code> gate show that blocking unconditionally on every edited turn wastes a full extra LLM turn (resending the entire conversation) without improving outcomes, and printing a Learning Card on every turn adds noise. The refined architecture keeps <strong><code>/teach</code> on-demand</strong> and makes the <strong><code>Stop</code> gate conditional on high-precision findings</strong>.
+      </p>
+
+      <div class="grid-3">
+        <div class="layer-box">
+          <span class="layer-tag">Layer 1 &bull; On-Demand Teaching</span>
+          <h3>Read-Only <code>/teach</code> Prompt</h3>
+          <p>
+            Invoked whenever you want a Quick, Standard, or Deep architectural walkthrough. Uses <code>agent: agent</code> with <code>tools: [search, vexp/*]</code> and calls <code>run_pipeline</code> + <code>get_skeleton</code> so explanations stay grounded in <code>file:line</code> facts.
+          </p>
+        </div>
+        <div class="layer-box">
+          <span class="layer-tag">Layer 2 &bull; Subagent Delegation</span>
+          <h3><code>verified-dev</code> &rarr; <code>vexp-verifier</code></h3>
+          <p>
+            Your daily coding agent calls <code>run_pipeline</code> up front, makes scoped edits, and delegates to a read-only <code>vexp-verifier</code> subagent&mdash;fixing reported <code>file:line</code> defects until clean without spamming Learning Cards.
+          </p>
+        </div>
+        <div class="layer-box">
+          <span class="layer-tag">Layer 3 &bull; Conditional Hook</span>
+          <h3>High-Precision <code>Stop</code> Gate</h3>
+          <p>
+            <code>PostToolUse</code> collects edited file paths without Git. On <code>Stop</code>, a local check runs <em>outside</em> the model and blocks (at most once per session) <strong>only</strong> on parse errors or broken imports&mdash;and passes through if the daemon is offline.
+          </p>
+        </div>
+      </div>
+
+      <h3>Updated Reference Configurations (4-Tool Compliant)</h3>
+
+      <details>
+        <summary><span class="summary-title">1. On-Demand Teaching Prompt (<code>teach.prompt.md</code>)</span></summary>
+        <div class="code-container">
+          <div class="code-toolbar">
+            <span class="code-label">.github/prompts/teach.prompt.md (or User Profile)</span>
+            <button class="copy-btn" type="button" onclick="copyCode(this)">Copy</button>
+          </div>
+          <pre><code>---
+name: teach
+description: Generate an on-demand, vexp-grounded Quick, Standard, or Deep Learning Card for selected code or recent edits
+agent: agent
+argument-hint: &quot;Depth (Quick | Standard | Deep) + optional focus area, plus selected code or #file&quot;
+tools:
+  - search
+  - vexp/*
+---
+
+Act as a principal software architect running a strictly read-only Teaching Layer backed by `vexp` static graph analysis. Never edit, create, or delete files.
+
+Analyze the attached selection or `#file` at the requested depth:
+**Depth:** `${input:depth:Quick, Standard, or Deep (default: Standard)}`
+
+### Step 1: Gather Verifiable Facts via Default `vexp` Tools
+Use only the 4 default visible `vexp` tools:
+1. **Context, Blast Radius, Flow &amp; Memory:** Call `run_pipeline` (using the `&quot;modify&quot;` or `&quot;refactor&quot;` preset) targeting the primary file(s) and symbols to pull static callers, execution flow, and prior session memory in a single server-side call.
+2. **Module Boundaries:** Call `get_skeleton` on the primary file(s) and key dependencies to anchor signatures, types, and class boundaries without bloating context.
+3. **Deep Details:** If `run_pipeline` returns compressed references you need to inspect closely, call `expand_vexp_ref`.
+
+*Accuracy rule:* Every finding from `vexp` is a static, checkable `file:line` fact. Never claim that zero reported dependents *proves* none exist—explicitly note where runtime dispatch (interfaces, reflection, DI, dynamic names) could hide callers.
+
+### Step 2: Output the Verified Learning Card
+1. **Mental Model (2 sentences max):** What this code owns and where it fits in the surrounding architecture.
+2. **Graph-Backed Breakdown (Match Requested Depth):**
+   - **Quick:** 3 bullets covering intent, primary data flow, and static callers from `run_pipeline`.
+   - **Standard:** Control-flow walkthrough, why this pattern was chosen over the obvious alternative, and boundary conditions.
+   - **Deep:** Block-by-block walkthrough with `file:line` references, cross-file call chain, memory/complexity implications, and failure modes.
+3. **Static Blast Radius &amp; Runtime Caveats:** Exact callers/importers reported by `run_pipeline`, plus any dynamic/runtime dispatch points to double-check manually.
+4. **Contracts, Invariants &amp; Prior Memory:** Preconditions, postconditions, and any recorded rationale surfaced by `run_pipeline`.
+5. **Code Review Talking Points:** Two concise sentences summarizing what changed and how it was verified.</code></pre>
+        </div>
+      </details>
+
+      <details>
+        <summary><span class="summary-title">2. Orchestrator &amp; Read-Only Verifier Subagents (<code>verified-dev</code> + <code>vexp-verifier</code>)</span></summary>
+        <div class="code-container">
+          <div class="code-toolbar">
+            <span class="code-label">.github/agents/*.agent.md (or User Profile)</span>
+            <button class="copy-btn" type="button" onclick="copyCode(this)">Copy</button>
+          </div>
+          <pre><code># .github/agents/vexp-verifier.agent.md (Read-Only Subagent)
+---
+name: vexp-verifier
+description: Strict read-only verifier backed by the 4 default vexp MCP tools
+disable-model-invocation: false
+tools:
+  - search
+  - vexp/*
+---
+You are a strictly read-only verification subagent. Never edit files.
+
+When invoked after code changes:
+1. Call `verify_done` to check for parse errors, broken imports, and untouched dependents.
+   (If `verify_done` returns &quot;not a git repository&quot;, note that explicitly and rely on Step 2 until non-Git file-list support is available.)
+2. Call `run_pipeline` with the `&quot;modify&quot;` or `&quot;refactor&quot;` preset on the edited symbols to inspect static callers, flow, and prior memory.
+3. Call `get_skeleton` or `expand_vexp_ref` only where needed to inspect exact signatures or compressed references.
+
+Return a concise **Verification Gate (`PASS` or `FAIL`)**:
+- List every concrete `file:line` issue (parse errors, broken imports, stubs/placeholders, unaddressed static callers).
+- Mark `FAIL` only on real defects or unaddressed static dependents; note any dynamic/runtime dispatch risks separately without claiming static absence proves zero callers.
+
+---
+
+# .github/agents/verified-dev.agent.md (Daily-Driver Orchestrator)
+---
+name: verified-dev
+description: Implements scoped code changes with vexp pre-flight context and automatic read-only verification
+agents:
+  - vexp-verifier
+---
+Follow this 3-phase loop for every coding task:
+
+1. **Pre-Flight:** Call `run_pipeline` (`&quot;modify&quot;` or `&quot;refactor&quot;` preset) before editing to pull context, static blast radius, and prior memory in one call. State assumptions before modifying files.
+2. **Implement:** Make minimal, scoped edits with zero placeholders (`TODO`, stubs, or truncated logic).
+3. **Verify:** Invoke the `vexp-verifier` subagent on your changes.
+   - If `vexp-verifier` returns `FAIL`, fix every reported `file:line` issue and re-run until `PASS`.
+   - Keep the final response concise (Verification Gate + brief summary). Reserve full Learning Cards for on-demand `/teach`.</code></pre>
+        </div>
+      </details>
+
+      <details>
+        <summary><span class="summary-title">3. Conditional, VCS-Agnostic Hook Pattern (<code>~/.copilot/hooks/track-and-gate.py</code>)</span></summary>
+        <div class="code-container">
+          <div class="code-toolbar">
+            <span class="code-label">~/.copilot/hooks/track-and-gate.py</span>
+            <button class="copy-btn" type="button" onclick="copyCode(this)">Copy</button>
+          </div>
+          <pre><code># ~/.copilot/hooks/track-and-gate.py
+# Pattern aligned with vexp&#x27;s Claude Code Stop gate:
+# - PostToolUse tracks edited file paths per session (VCS-agnostic).
+# - Stop runs a local check OUTSIDE the model and blocks ONLY on high-precision
+#   findings (parse errors / broken imports), at most once per session, and
+#   never forces a Learning Card on every turn (use /teach on-demand instead).
+
+import json, re, subprocess, sys, tempfile
+from pathlib import Path
+
+EDIT_KEYWORDS = (&quot;edit&quot;, &quot;write&quot;, &quot;create_file&quot;, &quot;replace&quot;, &quot;patch&quot;, &quot;insert&quot;)
+PATH_KEYS = (&quot;filePath&quot;, &quot;file_path&quot;, &quot;path&quot;, &quot;target_file&quot;, &quot;uri&quot;)
+
+
+def extract_paths(tool_input):
+    if isinstance(tool_input, str):
+        try:
+            tool_input = json.loads(tool_input)
+        except json.JSONDecodeError:
+            return []
+    if not isinstance(tool_input, dict):
+        return []
+    found = [
+        tool_input[k].strip()
+        for k in PATH_KEYS
+        if isinstance(tool_input.get(k), str) and tool_input[k].strip()
+    ]
+    files = tool_input.get(&quot;files&quot;)
+    if isinstance(files, list):
+        for item in files:
+            found.extend([item] if isinstance(item, str) else extract_paths(item))
+    return found
+
+
+def state_path(session_id):
+    safe_id = re.sub(r&quot;[^a-zA-Z0-9_-]&quot;, &quot;_&quot;, str(session_id or &quot;default&quot;))
+    return Path(tempfile.gettempdir()) / f&quot;copilot_vexp_{safe_id}.json&quot;
+
+
+def run_local_vexp_check(files: list[str]) -&gt; list[str]:
+    &quot;&quot;&quot;Placeholder hook point for non-Git `verify_done` / local CLI check.
+    Once vexp exposes explicit file-list verification, invoke the local daemon
+    here and return ONLY high-precision findings (parse errors, broken imports).
+    If the daemon is not running or returns clean, return [].&quot;&quot;&quot;
+    return []
+
+
+def main():
+    payload = json.loads(sys.stdin.read().strip() or &quot;{}&quot;)
+    event = (payload.get(&quot;hook_event_name&quot;) or payload.get(&quot;hookEventName&quot;) or &quot;&quot;).lower()
+    tracker = state_path(payload.get(&quot;session_id&quot;) or payload.get(&quot;sessionId&quot;) or &quot;default&quot;)
+
+    if event == &quot;posttooluse&quot;:
+        tool_name = (payload.get(&quot;tool_name&quot;) or payload.get(&quot;toolName&quot;) or &quot;&quot;).lower()
+        if any(k in tool_name for k in EDIT_KEYWORDS) and &quot;vexp&quot; not in tool_name:
+            data = (
+                json.loads(tracker.read_text(encoding=&quot;utf-8&quot;))
+                if tracker.exists()
+                else {&quot;files&quot;: [], &quot;blocked_once&quot;: False}
+            )
+            for p in extract_paths(payload.get(&quot;tool_input&quot;) or payload.get(&quot;toolInput&quot;) or {}):
+                if p not in data[&quot;files&quot;]:
+                    data[&quot;files&quot;].append(p)
+            tracker.write_text(json.dumps(data), encoding=&quot;utf-8&quot;)
+        print(json.dumps({&quot;continue&quot;: True}))
+        return
+
+    if event in (&quot;stop&quot;, &quot;agentstop&quot;):
+        if payload.get(&quot;stop_hook_active&quot;) or payload.get(&quot;stopHookActive&quot;) or not tracker.exists():
+            print(json.dumps({&quot;continue&quot;: True}))
+            return
+
+        data = json.loads(tracker.read_text(encoding=&quot;utf-8&quot;))
+        if data.get(&quot;blocked_once&quot;) or not data.get(&quot;files&quot;):
+            print(json.dumps({&quot;continue&quot;: True}))
+            return
+
+        # Conditional gate: only burn an extra LLM turn on high-precision findings
+        findings = run_local_vexp_check(data[&quot;files&quot;])
+        if not findings:
+            data[&quot;files&quot;] = []
+            tracker.write_text(json.dumps(data), encoding=&quot;utf-8&quot;)
+            print(json.dumps({&quot;continue&quot;: True}))
+            return
+
+        # Block at most once per session
+        data[&quot;blocked_once&quot;] = True
+        data[&quot;files&quot;] = []
+        tracker.write_text(json.dumps(data), encoding=&quot;utf-8&quot;)
+        print(json.dumps({
+            &quot;hookSpecificOutput&quot;: {
+                &quot;hookEventName&quot;: &quot;Stop&quot;,
+                &quot;decision&quot;: &quot;block&quot;,
+                &quot;reason&quot;: (
+                    &quot;High-precision static verification issues found: &quot;
+                    + &quot;; &quot;.join(findings)
+                    + &quot;. Fix these file:line issues before finishing.&quot;
+                ),
+            }
+        }))
+        return
+
+    print(json.dumps({&quot;continue&quot;: True}))
+
+
+if __name__ == &quot;__main__&quot;:
+    main()</code></pre>
+        </div>
+      </details>
+
+      <details>
+        <summary><span class="summary-title">4. Optional User-Level <code>mcp.json</code> Env Flags (<code>VEXP_ALL_TOOLS</code> / <code>VEXP_OFFLINE</code>)</span></summary>
+        <div class="code-container">
+          <div class="code-toolbar">
+            <span class="code-label">User-level mcp.json</span>
+            <button class="copy-btn" type="button" onclick="copyCode(this)">Copy</button>
+          </div>
+          <pre><code>// Optional: User-level mcp.json (only if you want hidden granular tools
+// like get_impact_graph, search_logic_flow, search_memory, save_observation).
+// Default 4-tool mode using `run_pipeline` is recommended for token efficiency.
+{
+  &quot;servers&quot;: {
+    &quot;vexp&quot;: {
+      &quot;command&quot;: &quot;vexp-mcp&quot;,
+      &quot;env&quot;: {
+        &quot;VEXP_ALL_TOOLS&quot;: &quot;1&quot;,
+        &quot;VEXP_OFFLINE&quot;: &quot;1&quot;
+      }
+    }
+  }
+}</code></pre>
+        </div>
+      </details>
+    </section>
+
+    <section class="card" id="guardrails">
+      <h2><span class="num">4</span> <span>Non-Git &amp; Enterprise Workspace Guardrails</span></h2>
+      <ul>
+        <li><strong>What <code>vexp.personalMode</code> Actually Does:</strong> It prevents <code>vexp</code> from writing agent config files (<code>CLAUDE.md</code>, <code>.github/copilot-instructions.md</code>, <code>.vscode/mcp.json</code>) and Git hooks into the repository. It does <strong>not</strong> relocate the index&mdash;<code>.vexp/</code> (including <code>index.db</code>) remains in the workspace root.</li>
+        <li><strong>Mandatory Ignore Rule for Non-Git VCS:</strong> In Git, <code>.vexp/.gitignore</code> keeps the index out of commits. Non-Git VCS tools (Perforce, SVN, ClearCase, internal DMS) ignore <code>.gitignore</code>&mdash;you must explicitly add <code>.vexp/</code> to <code>P4IGNORE</code>, <code>svn:ignore</code>, or your DMS workspace ignore rules so it is never picked up in a check-in.</li>
+        <li><strong>Keep Customizations in VS Code User Profile:</strong> Store <code>teach.prompt.md</code>, <code>verified-dev.agent.md</code>, <code>vexp-verifier.agent.md</code>, and hook configs in your VS Code User Profile (<code>Chat: Open Customizations &rarr; User</code>) to keep shared corporate repos clean.</li>
+        <li><strong>Protect Hook Scripts:</strong> Exclude <code>~/.copilot/hooks/</code> from <code>chat.tools.edits.autoApprove</code> so an autonomous agent can never modify or bypass its own gate.</li>
+      </ul>
+    </section>
+
+    <section class="card" id="roadmap">
+      <h2><span class="num">5</span> <span>Confirmed <code>vexp.dev</code> Roadmap Alignment</span></h2>
+      <p>
+        Three concrete improvements confirmed from this field exchange to make <code>vexp.dev</code> turnkey for enterprise, non-Git Copilot teams:
+      </p>
+
+      <div class="callout amber">
+        <div class="callout-title">1. Non-Git <code>verify_done</code> (Explicit File List + <code>.vexp/vexp.toml</code> Command)</div>
+        <p>
+          Accept an explicit <code>files</code> list directly on <code>verify_done</code> (plugging straight into the <code>PostToolUse</code> hook), plus a configurable change-set command in <code>.vexp/vexp.toml</code> that outputs one modified path per line (e.g., <code>p4 opened</code>, <code>p4 reconcile -n</code>, <code>svn status</code>, <code>cleartool lsco -cview -short -recurse</code>, or an internal DMS status command).
+        </p>
+      </div>
+
+      <div class="callout">
+        <div class="callout-title">2. Official Opt-In VS Code Copilot Template Pack</div>
+        <p>
+          Ship an opt-in Copilot pack (installed outside the repo in personal mode) built on <code>run_pipeline</code> and <code>verify_done</code>, pairing an on-demand <code>/teach</code> prompt with a conditional, findings-only <code>Stop</code> gate.
+        </p>
+      </div>
+
+      <div class="callout emerald">
+        <div class="callout-title">3. Single-Page Enterprise &amp; Privacy Documentation</div>
+        <p>
+          Consolidate InfoSec-critical facts on one page: exact license check-in payload, <code>VEXP_OFFLINE=1</code> (30-day offline grace), <code>.vexp/</code> index location, what <code>personalMode</code> does and does not move, non-Git VCS ignore rules, and static-graph claim boundaries.
+        </p>
+      </div>
+    </section>
+
+    <footer>
+      Updated Blueprint &bull; Aligned with <strong>vexp.dev</strong> founder feedback &bull; Mobile-friendly, self-contained HTML
+    </footer>
+  </div>
+
+  <script>
+    function copyCode(btn) {
+      const code = btn.closest('.code-container').querySelector('pre code').innerText;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(code).then(() => {
+          const orig = btn.textContent;
+          btn.textContent = 'Copied!';
+          setTimeout(() => { btn.textContent = orig; }, 1500);
+        });
+      } else {
+        const textarea = document.createElement('textarea');
+        textarea.value = code;
+        textarea.style.position = 'fixed';
+        textarea.style.opacity = '0';
+        document.body.appendChild(textarea);
+        textarea.select();
+        document.execCommand('copy');
+        document.body.removeChild(textarea);
+        const orig = btn.textContent;
+        btn.textContent = 'Copied!';
+        setTimeout(() => { btn.textContent = orig; }, 1500);
+      }
+    }
+  </script>
+</body>
+</html>
