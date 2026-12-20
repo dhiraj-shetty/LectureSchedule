@@ -1,0 +1,1145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PRD v1.3 — study.sankarshandas.com (Self-Paced Bhagavad Gita Web Portal)</title>
+  <meta name="description" content="Product Requirements Document (Version 1.3) for study.sankarshandas.com — a self-paced Bhagavad Gita study and verse-anchored Q&A web portal.">
+  <meta name="robots" content="noindex, nofollow">
+  <style>
+    :root {
+      --bg: #faf9f6;
+      --surface: #ffffff;
+      --surface-alt: #f4f1ea;
+      --border: #e2dcd0;
+      --border-strong: #c9bfa9;
+      --text: #1f2421;
+      --text-muted: #525954;
+      --accent: #7c3f1c;
+      --accent-soft: #f7ede5;
+      --accent-border: #d9b399;
+      --warn-bg: #fdf5f3;
+      --warn-border: #d48a7a;
+      --warn-text: #7a2315;
+      --code-bg: #f1eee7;
+      --shadow-sm: 0 1px 2px rgba(31, 36, 33, 0.05);
+      --radius: 8px;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --font-serif: Georgia, "Times New Roman", serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+      --base-size: 16px;
+    }
+
+    html.large-text {
+      --base-size: 18.5px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      font-size: var(--base-size);
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+
+    a:hover {
+      color: #55280e;
+    }
+
+    code {
+      font-family: var(--font-mono);
+      font-size: 0.87em;
+      background-color: var(--code-bg);
+      padding: 0.14em 0.38em;
+      border-radius: 4px;
+      border: 1px solid #e6e0d3;
+      word-break: break-word;
+    }
+
+    /* Top utility bar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 0.75rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      font-weight: 700;
+      font-size: 0.98rem;
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 0.74rem;
+      font-weight: 600;
+      padding: 0.18rem 0.55rem;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid var(--accent-border);
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+    }
+
+    .controls {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      appearance: none;
+      font-family: var(--font-sans);
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text);
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 6px;
+      padding: 0.42rem 0.75rem;
+      cursor: pointer;
+      min-height: 36px;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn:hover {
+      background: var(--surface-alt);
+      border-color: var(--accent);
+    }
+
+    .btn[aria-pressed="true"] {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+    }
+
+    /* Layout */
+    .layout {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 1.75rem 1.25rem 4rem;
+      display: grid;
+      grid-template-columns: 260px minmax(0, 1fr);
+      gap: 2.25rem;
+      align-items: start;
+    }
+
+    /* Sidebar TOC */
+    .sidebar {
+      position: sticky;
+      top: 4.5rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.1rem 1rem;
+      box-shadow: var(--shadow-sm);
+      max-height: calc(100vh - 5.5rem);
+      overflow-y: auto;
+    }
+
+    .sidebar-title {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--text-muted);
+      margin: 0 0 0.75rem;
+    }
+
+    .toc-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .toc-list li {
+      margin-bottom: 0.25rem;
+    }
+
+    .toc-list a {
+      display: block;
+      padding: 0.34rem 0.55rem;
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      text-decoration: none;
+      border-radius: 5px;
+      border-left: 2px solid transparent;
+      line-height: 1.35;
+    }
+
+    .toc-list a:hover {
+      color: var(--text);
+      background: var(--surface-alt);
+    }
+
+    .toc-list a.active {
+      color: var(--accent);
+      background: var(--accent-soft);
+      border-left-color: var(--accent);
+      font-weight: 600;
+    }
+
+    .toc-sub {
+      list-style: none;
+      margin: 0.2rem 0 0.35rem 0.75rem;
+      padding: 0;
+    }
+
+    .toc-sub a {
+      font-size: 0.8rem;
+      padding: 0.22rem 0.5rem;
+    }
+
+    /* Mobile TOC */
+    .mobile-toc {
+      display: none;
+      margin-bottom: 1.5rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 0.75rem 1rem;
+    }
+
+    .mobile-toc summary {
+      font-weight: 600;
+      font-size: 0.92rem;
+      cursor: pointer;
+      color: var(--text);
+    }
+
+    /* Main Document Card */
+    .doc {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 2.5rem 2.75rem;
+      box-shadow: var(--shadow-sm);
+      min-width: 0;
+    }
+
+    .doc-header {
+      border-bottom: 2px solid var(--border);
+      padding-bottom: 1.75rem;
+      margin-bottom: 2rem;
+    }
+
+    .doc-kicker {
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      margin: 0 0 0.45rem;
+    }
+
+    h1 {
+      font-family: var(--font-serif);
+      font-size: 2rem;
+      line-height: 1.25;
+      margin: 0 0 1.25rem;
+      color: var(--text);
+    }
+
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 0.75rem;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1rem 1.15rem;
+    }
+
+    .meta-item {
+      font-size: 0.86rem;
+      line-height: 1.45;
+    }
+
+    .meta-label {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      margin-bottom: 0.15rem;
+    }
+
+    section {
+      margin-bottom: 2.5rem;
+      scroll-margin-top: 5rem;
+    }
+
+    h2 {
+      font-family: var(--font-serif);
+      font-size: 1.45rem;
+      line-height: 1.3;
+      margin: 0 0 1rem;
+      padding-bottom: 0.45rem;
+      border-bottom: 1px solid var(--border);
+      color: var(--text);
+    }
+
+    h3 {
+      font-size: 1.1rem;
+      line-height: 1.35;
+      margin: 1.5rem 0 0.65rem;
+      color: var(--accent);
+    }
+
+    h4 {
+      font-size: 1rem;
+      line-height: 1.35;
+      margin: 0 0 0.5rem;
+      color: var(--text);
+    }
+
+    p {
+      margin: 0 0 0.9rem;
+    }
+
+    ul, ol {
+      margin: 0 0 1rem;
+      padding-left: 1.35rem;
+    }
+
+    li {
+      margin-bottom: 0.42rem;
+    }
+
+    /* Callouts */
+    .callout {
+      border-radius: var(--radius);
+      padding: 1rem 1.2rem;
+      margin: 1rem 0 1.25rem;
+      border: 1px solid var(--accent-border);
+      background: var(--accent-soft);
+    }
+
+    .callout-warn {
+      background: var(--warn-bg);
+      border-color: var(--warn-border);
+    }
+
+    .callout-warn .callout-title {
+      color: var(--warn-text);
+    }
+
+    .callout-title {
+      font-weight: 700;
+      font-size: 0.92rem;
+      margin: 0 0 0.45rem;
+      color: var(--accent);
+    }
+
+    /* Requirement Cards */
+    .fr-card {
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.15rem 1.3rem;
+      margin-bottom: 1.15rem;
+      background: #fcfbf9;
+      scroll-margin-top: 5rem;
+    }
+
+    .fr-header {
+      display: flex;
+      align-items: baseline;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+      margin-bottom: 0.65rem;
+    }
+
+    .fr-id {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #ffffff;
+      background: var(--accent);
+      padding: 0.16rem 0.5rem;
+      border-radius: 4px;
+      flex-shrink: 0;
+    }
+
+    .fr-title {
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: var(--text);
+      margin: 0;
+    }
+
+    .fr-sublabel {
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      margin: 0.85rem 0 0.35rem;
+    }
+
+    /* ADR Cards */
+    .adr-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.9rem;
+    }
+
+    .adr-card {
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      border-radius: var(--radius);
+      padding: 0.95rem 1.15rem;
+      background: var(--surface);
+    }
+
+    .adr-card h4 {
+      margin-bottom: 0.35rem;
+      color: var(--text);
+    }
+
+    .adr-card p {
+      margin-bottom: 0;
+      font-size: 0.94rem;
+      color: var(--text-muted);
+    }
+
+    /* Tables */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      margin: 0.9rem 0 1.25rem;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+      background: var(--surface);
+    }
+
+    th, td {
+      text-align: left;
+      padding: 0.7rem 0.85rem;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    th {
+      background: var(--surface-alt);
+      font-weight: 700;
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text);
+      white-space: nowrap;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    /* Footer */
+    .doc-footer {
+      margin-top: 2.5rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--border);
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 960px) {
+      .layout {
+        grid-template-columns: 1fr;
+        padding: 1rem 0.85rem 3rem;
+        gap: 1rem;
+      }
+
+      .sidebar {
+        display: none;
+      }
+
+      .mobile-toc {
+        display: block;
+      }
+
+      .doc {
+        padding: 1.5rem 1.2rem;
+      }
+
+      h1 {
+        font-size: 1.6rem;
+      }
+
+      h2 {
+        font-size: 1.3rem;
+      }
+    }
+
+    /* Print styles */
+    @media print {
+      .topbar, .sidebar, .mobile-toc {
+        display: none !important;
+      }
+
+      body {
+        background: #ffffff;
+        color: #000000;
+      }
+
+      .layout {
+        display: block;
+        max-width: 100%;
+        padding: 0;
+      }
+
+      .doc {
+        border: none;
+        box-shadow: none;
+        padding: 0;
+      }
+
+      .fr-card, .adr-card, .callout {
+        break-inside: avoid;
+      }
+
+      a {
+        color: #000000;
+        text-decoration: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#top">
+        <span>study.sankarshandas.com</span>
+        <span class="badge">PRD v1.3 &middot; Review Copy</span>
+      </a>
+      <div class="controls">
+        <button type="button" class="btn" id="fontToggle" aria-pressed="false">Large Text</button>
+        <button type="button" class="btn" onclick="window.print()">Print / Save PDF</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="layout" id="top">
+    <aside class="sidebar" aria-label="Table of Contents">
+      <p class="sidebar-title">Contents</p>
+      <nav>
+        <ul class="toc-list" id="tocList">
+          <li><a href="#sec-overview">1. Product Overview &amp; Objective</a></li>
+          <li><a href="#sec-rbac">2. User Roles &amp; Permissions</a></li>
+          <li><a href="#sec-guardrails">3. Mandatory Guardrails</a></li>
+          <li>
+            <a href="#sec-functional">4. Functional Requirements</a>
+            <ul class="toc-sub">
+              <li><a href="#epic-1">Epic 1: Core, Auth &amp; Catalog</a></li>
+              <li><a href="#epic-2">Epic 2: Responsive Reading &amp; Notes</a></li>
+              <li><a href="#epic-3">Epic 3: Verse Q&amp;A &amp; Moderation</a></li>
+              <li><a href="#epic-4">Epic 4: Email, Jobs &amp; Data</a></li>
+            </ul>
+          </li>
+          <li><a href="#sec-screens">5. Key Screens &amp; Responsiveness</a></li>
+          <li><a href="#sec-data">6. Core Data Model (ERD)</a></li>
+          <li><a href="#sec-adrs">7. Architecture Decision Records</a></li>
+          <li><a href="#sec-nfr">8. Deployment &amp; Quality Gate</a></li>
+        </ul>
+      </nav>
+    </aside>
+
+    <main>
+      <details class="mobile-toc">
+        <summary>Jump to Section</summary>
+        <nav aria-label="Mobile Table of Contents" style="margin-top: 0.65rem;">
+          <ul class="toc-list">
+            <li><a href="#sec-overview">1. Product Overview &amp; Objective</a></li>
+            <li><a href="#sec-rbac">2. User Roles &amp; Permissions</a></li>
+            <li><a href="#sec-guardrails">3. Mandatory Guardrails</a></li>
+            <li><a href="#sec-functional">4. Functional Requirements (FR-01 to FR-09)</a></li>
+            <li><a href="#sec-screens">5. Key Screens &amp; Responsiveness</a></li>
+            <li><a href="#sec-data">6. Core Data Model (ERD)</a></li>
+            <li><a href="#sec-adrs">7. Architecture Decision Records</a></li>
+            <li><a href="#sec-nfr">8. Deployment &amp; Quality Gate</a></li>
+          </ul>
+        </nav>
+      </details>
+
+      <article class="doc">
+        <header class="doc-header">
+          <p class="doc-kicker">Product Requirements Document &middot; Phase 1 MVP</p>
+          <h1>study.sankarshandas.com &mdash; Self-Paced Bhagavad Gita Web Portal</h1>
+
+          <div class="meta-grid">
+            <div class="meta-item">
+              <span class="meta-label">Document Version</span>
+              1.3 (Implementation-Ready)
+            </div>
+            <div class="meta-item">
+              <span class="meta-label">Target Domain</span>
+              <code>study.sankarshandas.com</code>
+            </div>
+            <div class="meta-item">
+              <span class="meta-label">Content Scope</span>
+              <em>Bhagavad Gita As It Is</em> (Chapters 1&ndash;18 via outbound <code>vedabase.io</code> links)
+            </div>
+            <div class="meta-item">
+              <span class="meta-label">Delivery Surface</span>
+              Responsive Web Portal (Mobile, Tablet &amp; Desktop)
+            </div>
+            <div class="meta-item">
+              <span class="meta-label">Application Stack</span>
+              ASP.NET Core on .NET 10 (LTS), Razor Pages, Tailwind CSS, EF Core 10 + Npgsql
+            </div>
+            <div class="meta-item">
+              <span class="meta-label">Hosting &amp; Infrastructure</span>
+              Google Cloud Run (Services + Jobs), Firebase Hosting, Neon PostgreSQL, Resend, Cloudflare Turnstile
+            </div>
+          </div>
+        </header>
+
+        <!-- Section 1 -->
+        <section id="sec-overview">
+          <h2>1. Product Overview &amp; Objective</h2>
+
+          <h3>Problem Statement</h3>
+          <p>Devotees reading <em>Bhagavad Gita As It Is</em> on <code>vedabase.io</code> at their own pace face three practical obstacles:</p>
+          <ol>
+            <li><strong>No personal place-keeping:</strong> Readers studying intermittently across phone and desktop browsers have no simple way to resume where they left off or see which chapters and verses they have already covered.</li>
+            <li><strong>Unresolved verse-level doubts:</strong> When a question arises while reading a specific verse or purport, there is no structured way to check verified answers attached to that verse or ask a senior mentor.</li>
+            <li><strong>Scattered personal notes:</strong> Personal reflections and bookmarks live in disconnected notebooks or generic note apps rather than being anchored to specific Bhagavad Gita verses.</li>
+          </ol>
+
+          <h3>Product Objective</h3>
+          <p>Launch a focused, copyright-compliant, self-paced <em>Bhagavad Gita</em> study and Q&amp;A web portal at <code>study.sankarshandas.com</code> that:</p>
+          <ul>
+            <li>Works cleanly across mobile phones, tablets, and desktop web browsers.</li>
+            <li>Lets each user read Chapters 1&ndash;18 entirely at their own pace, opening authoritative verses and purports directly on <code>vedabase.io</code>.</li>
+            <li>Tracks reading position (&ldquo;Continue Reading&rdquo;) and optional verse/chapter completion without rigid schedules, deadlines, or streak counters.</li>
+            <li>Stores private, verse-anchored study notes and bookmarks.</li>
+            <li>Provides a moderated, verse-anchored Q&amp;A workflow answered exclusively by authorized human mentors.</li>
+          </ul>
+
+          <h3>Explicitly Out of Scope (Phase 1)</h3>
+          <ul>
+            <li>Fixed study plans, daily schedules, deadlines, or streak counters.</li>
+            <li>Books other than <em>Bhagavad Gita As It Is</em>.</li>
+            <li>Storing, scraping, caching, or proxying Bhaktivedanta Book Trust (BBT) translations, word-for-word synonyms, purports, or artwork.</li>
+            <li>Generative AI answers or chatbots that synthesize spiritual guidance.</li>
+            <li>Open peer-to-peer comments, forums, public user profiles, or direct messaging between users.</li>
+            <li>Bulk reminder emails or inbound mailbox hosting on <code>sankarshandas.com</code>.</li>
+          </ul>
+        </section>
+
+        <!-- Section 2 -->
+        <section id="sec-rbac">
+          <h2>2. User Roles &amp; Permissions Matrix (RBAC)</h2>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Role</th>
+                  <th>Capabilities</th>
+                  <th>Restrictions</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Guest</strong><br><span style="color:var(--text-muted);font-size:0.82rem;">Unauthenticated</span></td>
+                  <td>Browse public landing page, inspect the 18-chapter index, open outbound <code>vedabase.io</code> links, read publicly published verse Q&amp;As</td>
+                  <td>Cannot save reading progress, create notes, bookmark verses, or submit questions</td>
+                </tr>
+                <tr>
+                  <td><strong>Reader</strong><br><span style="color:var(--text-muted);font-size:0.82rem;">Authenticated</span></td>
+                  <td>Track reading position and completed verses/chapters, create/edit/delete/export own private notes and bookmarks, submit verse-anchored questions, track own question status</td>
+                  <td>Cannot view other users&rsquo; notes or private questions; cannot publish public Q&amp;As</td>
+                </tr>
+                <tr>
+                  <td><strong>Mentor / Editor</strong></td>
+                  <td>All Reader permissions, plus review pending question queue, draft answers with <code>vedabase.io</code> cross-references, redact personal identifiers, publish approved Q&amp;As, or send private replies</td>
+                  <td>Cannot change user roles, modify catalog manifests, or delete user accounts</td>
+                </tr>
+                <tr>
+                  <td><strong>Admin</strong></td>
+                  <td>All Mentor permissions, plus manage user roles, update catalog manifests, view audit logs, trigger link-health checks</td>
+                  <td>Cannot bypass the database constraint blocking publication of <code>private_only</code> questions</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- Section 3 -->
+        <section id="sec-guardrails">
+          <h2>3. Mandatory Guardrails &amp; Negative Constraints (&ldquo;Must Not&rdquo; Rules)</h2>
+          <div class="callout callout-warn">
+            <p class="callout-title">Non-Negotiable System Constraints</p>
+            <p style="margin-bottom:0;">Every story, Razor Page handler, database migration, and automated QA test suite must verify the six rules below before merge.</p>
+          </div>
+          <ol>
+            <li><strong>Zero BBT Copyrighted Content Storage:</strong> The application and database must not store, scrape, proxy, mirror, or render Srila Prabhupada&rsquo;s English translations, synonyms, purports, or BBT artwork. Store only structural metadata (chapter number, verse label, sort order, and verified outbound <code>vedabase.io</code> path).</li>
+            <li><strong>Zero AI Doctrinal Generation:</strong> The system must never use an LLM to generate, paraphrase, or auto-answer spiritual questions. Every published answer must be written and approved by a human with <code>Mentor</code> or <code>Admin</code> role.</li>
+            <li><strong>Strict Privacy Isolation:</strong>
+              <ul>
+                <li>A submission with <code>privacy_level = 'private_only'</code> must never be published to public Q&amp;A pages, public responses, or sitemaps (enforced at both server validation and database <code>CHECK</code> constraint layers).</li>
+                <li>Personal study notes (<code>verse_notes</code>) and reading progress (<code>user_verse_progress</code>) must be accessible strictly to their owning <code>user_id</code>.</li>
+              </ul>
+            </li>
+            <li><strong>Firebase Hosting Single-Cookie Compliance:</strong> The application must rely strictly on the single <code>__session</code> cookie for server-side request state (never on default <code>.AspNetCore.Cookies</code>, <code>.AspNetCore.Antiforgery.*</code>, or OAuth redirect correlation cookies, which Firebase Hosting strips before forwarding to Cloud Run).</li>
+            <li><strong>No Open Social Surfaces:</strong> Public pages must not allow user comments, replies between readers, or public exposure of user email addresses.</li>
+            <li><strong>Search Engine Isolation (<code>noindex</code>):</strong> Authenticated workspaces, personal notes, and moderation views must return <code>X-Robots-Tag: noindex, nofollow</code> and <code>Cache-Control: private, no-store</code>. Only the public landing page, chapter index, and publicly published verse Q&amp;A pages may be indexed.</li>
+          </ol>
+        </section>
+
+        <!-- Section 4 -->
+        <section id="sec-functional">
+          <h2>4. Functional Requirements</h2>
+
+          <h3 id="epic-1">Epic 1: Core Platform, Auth &amp; Bhagavad Gita Catalog</h3>
+
+          <div class="fr-card">
+            <div class="fr-header">
+              <span class="fr-id">FR-01</span>
+              <h4 class="fr-title">Bhagavad Gita Catalog &amp; <code>vedabase.io</code> Deep-Link Manifest</h4>
+            </div>
+            <p>Maintain a versioned catalog of <em>Bhagavad Gita As It Is</em> (Chapters 1&ndash;18) seeded into Neon Postgres from a verified JSON manifest mapping every reading unit to its outbound <code>vedabase.io</code> URL.</p>
+            <p class="fr-sublabel">Details</p>
+            <ul>
+              <li>Use an immutable canonical verse-ID format: <code>BG.{chapter}.{verse}</code> (for example, <code>BG.2.47</code> and <code>BG.1.16-18</code>).</li>
+              <li>Store the exact verified relative <code>vedabase.io</code> path per unit so combined-verse pages resolve accurately (for example, <code>bg/1/16-18/</code>).</li>
+            </ul>
+            <p class="fr-sublabel">Acceptance Criteria</p>
+            <ul>
+              <li>Given any valid BG canonical ID, the catalog service returns chapter metadata, previous/next unit IDs, and an exact <code>https://vedabase.io/en/library/bg/...</code> URL.</li>
+              <li>Combined-verse units resolve to their exact grouped <code>vedabase.io</code> URL without returning HTTP 404.</li>
+              <li>No translation or purport text fields exist in the manifest or database schema.</li>
+            </ul>
+          </div>
+
+          <div class="fr-card">
+            <div class="fr-header">
+              <span class="fr-id">FR-02</span>
+              <h4 class="fr-title">Passwordless Web Authentication, RBAC &amp; Stateless Session Persistence</h4>
+            </div>
+            <p>Implement passwordless email magic-link authentication using ASP.NET Core Cookie Authentication configured specifically for Firebase Hosting + Cloud Run.</p>
+            <p class="fr-sublabel">Technical Details</p>
+            <ul>
+              <li>Configure the auth cookie name explicitly as <code>__session</code> (<code>HttpOnly = true</code>, <code>Secure = Always</code>, <code>SameSite = Lax</code>) and emit <code>Cache-Control: private</code> on authenticated responses.</li>
+              <li>Persist ASP.NET Core Data Protection keys in Neon Postgres via <code>Microsoft.AspNetCore.DataProtection.EntityFrameworkCore</code> so Cloud Run scale-to-zero restarts do not invalidate active sessions.</li>
+              <li>Store hashed one-time magic-link tokens (<code>SHA-256</code>) in Postgres with a 15-minute expiration and single-use invalidation.</li>
+              <li>Implement CSRF protection compatible with Firebase Hosting&rsquo;s single-cookie constraint: validate <code>Origin</code> / <code>Sec-Fetch-Site: same-origin</code> on all state-changing <code>POST</code>/<code>PUT</code>/<code>PATCH</code>/<code>DELETE</code> requests and verify a hidden form/header CSRF token bound to a cryptographic claim inside the <code>__session</code> ticket (no second antiforgery cookie).</li>
+              <li>Enforce RBAC policies (<code>reader</code>, <code>mentor</code>, <code>admin</code>) server-side on all protected Razor Pages and endpoints.</li>
+            </ul>
+            <p class="fr-sublabel">Acceptance Criteria</p>
+            <ul>
+              <li>Users sign up and sign in via a single-use magic link expiring in 15 minutes; expired or replayed links are rejected cleanly.</li>
+              <li>Active user sessions survive a Cloud Run container restart without forcing re-login.</li>
+              <li>Unauthenticated requests to <code>/dashboard</code>, <code>/notes</code>, or <code>/moderation</code> redirect to <code>/login</code> (or return HTTP 401 on fetch endpoints); <code>reader</code> requests to <code>/moderation</code> return HTTP 403.</li>
+              <li>Cross-origin state-changing <code>POST</code> requests without matching <code>Origin</code>/<code>Sec-Fetch-Site</code> and session CSRF token return HTTP 400/403.</li>
+            </ul>
+          </div>
+
+          <h3 id="epic-2">Epic 2: Responsive Self-Paced Reading &amp; Personal Study</h3>
+
+          <div class="fr-card">
+            <div class="fr-header">
+              <span class="fr-id">FR-03</span>
+              <h4 class="fr-title">Responsive Mobile &amp; Desktop Interface System</h4>
+            </div>
+            <p>Deliver a mobile-first, fully responsive Razor Pages + Tailwind CSS interface optimized for phones, tablets, and desktop browsers with zero horizontal scrolling and accessible reading ergonomics.</p>
+            <p class="fr-sublabel">Details</p>
+            <ul>
+              <li><strong>Breakpoints:</strong> Small mobile (360 px&ndash;639 px), tablet (640 px&ndash;1023 px), and desktop (1024 px and wider).</li>
+              <li><strong>Adaptive navigation:</strong> Compact header with mobile drawer or bottom bar on phones; persistent top bar and collapsible chapter sidebar on desktop.</li>
+              <li><strong>Adaptive Reading Workspace:</strong> Single-column stacked layout on mobile (prominent <strong>Read on Vedabase.io</strong> button and <strong>Mark as Read</strong> toggle immediately above the fold, with tabbed panels for <strong>Verse Q&amp;As</strong> and <strong>My Notes</strong>); balanced multi-column layout on desktop (verse controls and Q&amp;As alongside the personal note editor).</li>
+              <li><strong>Touch &amp; readability:</strong> Minimum 44 &times; 44 px touch targets on mobile; persistent Standard / Large font-size toggle stored in <code>localStorage</code>.</li>
+            </ul>
+            <p class="fr-sublabel">Acceptance Criteria</p>
+            <ul>
+              <li>All core workflows complete cleanly at 360 px, 768 px, and 1280 px viewports with zero horizontal overflow or clipped buttons.</li>
+              <li>Outbound <code>vedabase.io</code> links open in a new tab (<code>target="_blank" rel="noopener noreferrer"</code>) so returning to the app tab preserves scroll position and any unsaved note draft.</li>
+            </ul>
+          </div>
+
+          <div class="fr-card">
+            <div class="fr-header">
+              <span class="fr-id">FR-04</span>
+              <h4 class="fr-title">Self-Paced BG Navigator, Reading Workspace &amp; Progress Tracking</h4>
+            </div>
+            <p>Provide a distraction-free, self-paced interface for browsing Chapters 1&ndash;18, opening verses on <code>vedabase.io</code>, resuming where the reader left off, and tracking completion at any pace.</p>
+            <p class="fr-sublabel">Details</p>
+            <ul>
+              <li><strong>Public Landing &amp; Chapter Index (<code>/</code>):</strong> Lists all 18 chapters (chapter number, title, unit count, and published Q&amp;A count) and displays a persistent footer notice stating that scripture texts open externally on <code>vedabase.io</code> and remain copyright of The Bhaktivedanta Book Trust.</li>
+              <li><strong>Continue Reading (<code>/dashboard</code>):</strong> Authenticated users see a one-click <strong>Continue from BG X.Y</strong> card pointing to their last viewed or next unread verse unit.</li>
+              <li><strong>Reading Workspace (<code>/bg/{chapter}/{verse}</code>):</strong> Shows canonical verse header, prominent <strong>Read on Vedabase.io</strong> button, Previous / Next navigation, <strong>Mark as Read</strong> toggle, chapter-level <strong>Mark Chapter Read</strong> action, verified Q&amp;As for that verse, and personal note editor.</li>
+              <li><strong>Calm Progress Summary:</strong> Displays simple counts and percentages (for example, <code>Chapter 2: 18 of 72 units read</code>, <code>Overall BG: 42 of 650 units</code>) with no missed-day warnings or deadlines.</li>
+            </ul>
+            <p class="fr-sublabel">Acceptance Criteria</p>
+            <ul>
+              <li>Guests can browse all 18 chapters and open <code>vedabase.io</code> links without signing in.</li>
+              <li>Authenticated readers can mark or unmark any verse unit or chapter as read in any order and see updated chapter and overall progress immediately.</li>
+              <li>Viewing or completing a verse updates <code>last_viewed_canonical_id</code> so returning from another device resumes at the exact verse.</li>
+            </ul>
+          </div>
+
+          <div class="fr-card">
+            <div class="fr-header">
+              <span class="fr-id">FR-05</span>
+              <h4 class="fr-title">Private Per-Verse Study Notes, Bookmarks &amp; Export</h4>
+            </div>
+            <p>Allow authenticated readers to save private study notes and bookmarks anchored to any BG canonical verse ID.</p>
+            <p class="fr-sublabel">Details</p>
+            <ul>
+              <li>Plain text or basic Markdown notes up to 10,000 characters per verse, optional personal tags (for example, <code>japa</code>, <code>class-prep</code>, <code>ask-mentor</code>), and a bookmark toggle.</li>
+              <li>Full-text search restricted strictly to the authenticated reader&rsquo;s own notes.</li>
+            </ul>
+            <p class="fr-sublabel">Acceptance Criteria</p>
+            <ul>
+              <li>Readers can create, edit, bookmark, search, filter by chapter or tag, and delete their own notes on mobile and desktop.</li>
+              <li>Any request targeting another user&rsquo;s <code>note_id</code> returns HTTP 404 or 403 and leaks no metadata.</li>
+              <li>Readers can export all personal notes and bookmarks as a downloadable JSON or Markdown file.</li>
+            </ul>
+          </div>
+
+          <h3 id="epic-3">Epic 3: Verse-Anchored Q&amp;A &amp; Mentor Moderation</h3>
+
+          <div class="fr-card">
+            <div class="fr-header">
+              <span class="fr-id">FR-06</span>
+              <h4 class="fr-title">Public Verse-Anchored Q&amp;A Display</h4>
+            </div>
+            <p>Display publicly published, mentor-verified Q&amp;As linked to any BG canonical verse ID inside the Reading Workspace and on dedicated public verse Q&amp;A pages (<code>/verses/{canonicalId}</code>).</p>
+            <p class="fr-sublabel">Details</p>
+            <ul>
+              <li>Each Q&amp;A card displays: question title, question body, asker attribution (display name/city or <code>&ldquo;A Seeker&rdquo;</code>), verified answer body, answering mentor name, publication date, and clickable <code>vedabase.io</code> cross-reference links.</li>
+            </ul>
+            <p class="fr-sublabel">Acceptance Criteria</p>
+            <ul>
+              <li>Public verse Q&amp;A pages render semantic HTML with valid <code>QAPage</code> JSON-LD structured data and an outbound link to the verse on <code>vedabase.io</code>.</li>
+              <li>Only records where <code>status = 'published'</code> and <code>privacy_level</code> is not <code>'private_only'</code> appear on public pages or public responses.</li>
+            </ul>
+          </div>
+
+          <div class="fr-card">
+            <div class="fr-header">
+              <span class="fr-id">FR-07</span>
+              <h4 class="fr-title">Verse-Anchored Question Submission with Privacy &amp; Spam Controls</h4>
+            </div>
+            <p>Allow authenticated readers to submit a question directly from any BG verse, automatically pre-filling its canonical verse ID.</p>
+            <p class="fr-sublabel">Details</p>
+            <ul>
+              <li>Required fields: question title (10&ndash;160 chars), question details (20&ndash;2,000 chars), canonical verse ID (pre-filled, editable), and mandatory privacy selection:
+                <ul>
+                  <li><code>public_attributed</code> &mdash; may be published with display name</li>
+                  <li><code>public_anonymous</code> &mdash; may be published as &ldquo;A Seeker&rdquo;</li>
+                  <li><code>private_only</code> &mdash; visible only to asker and authorized mentors; never published publicly</li>
+                </ul>
+              </li>
+              <li>Protected by Cloudflare Turnstile verification and per-user rate limiting (maximum 5 submissions per 24 hours).</li>
+            </ul>
+            <p class="fr-sublabel">Acceptance Criteria</p>
+            <ul>
+              <li>Valid submissions enter the queue as <code>status = 'pending'</code> and appear under the reader&rsquo;s <strong>My Questions</strong> page.</li>
+              <li>Requests failing Turnstile or exceeding rate limits return HTTP 400 or 429 without creating database records.</li>
+            </ul>
+          </div>
+
+          <div class="fr-card">
+            <div class="fr-header">
+              <span class="fr-id">FR-08</span>
+              <h4 class="fr-title">Mentor Triage, Redaction &amp; Publishing Dashboard</h4>
+            </div>
+            <p>Provide a responsive <code>/moderation</code> dashboard for <code>Mentor</code> and <code>Admin</code> users to review, answer, redact, and publish or privately resolve incoming BG questions.</p>
+            <p class="fr-sublabel">Details</p>
+            <ul>
+              <li>Queue filters by status (<code>pending</code>, <code>in_review</code>, <code>needs_clarification</code>, <code>answered_private</code>, <code>published</code>, <code>archived</code>) and chapter/verse.</li>
+              <li>Side-by-side (desktop) or tabbed (mobile) editor preserving original <code>raw_title</code>/<code>raw_body</code> while letting mentors edit <code>public_title</code>/<code>public_body</code> to strip personal names or locations before publishing.</li>
+              <li>Support attaching cited BG canonical verse IDs as clickable <code>vedabase.io</code> cross-references in the answer.</li>
+              <li>Every status change, edit, or publish event writes an immutable entry to <code>moderation_audit_logs</code>.</li>
+            </ul>
+            <p class="fr-sublabel">Acceptance Criteria</p>
+            <ul>
+              <li>Attempting to set <code>status = 'published'</code> on a <code>private_only</code> submission fails both in the UI and via server validation / database <code>CHECK</code> constraint.</li>
+              <li>Publishing a <code>public_anonymous</code> question omits asker name and email from all public responses and rendered HTML.</li>
+              <li>Resolving a question or requesting clarification updates status and triggers an outbound notification email to the asker.</li>
+            </ul>
+          </div>
+
+          <h3 id="epic-4">Epic 4: Transactional Email, Link Verification &amp; Data Ownership</h3>
+
+          <div class="fr-card">
+            <div class="fr-header">
+              <span class="fr-id">FR-09</span>
+              <h4 class="fr-title">DNS-Only Outbound Email, Cloud Run Link-Health Job &amp; Account Deletion</h4>
+            </div>
+            <p>Configure outbound-only transactional email on <code>study.sankarshandas.com</code>, run a scheduled link-health job on Google Cloud Run Jobs, and support full user data deletion.</p>
+            <p class="fr-sublabel">Details</p>
+            <ul>
+              <li><strong>Outbound transactional email (Resend):</strong> Authenticate <code>study.sankarshandas.com</code> via DNS <code>TXT</code>/<code>CNAME</code> records (SPF, DKIM, DMARC) only&mdash;no mailbox hosting or root <code>sankarshandas.com</code> MX changes required. Send from <code>noreply@study.sankarshandas.com</code> for: (1) magic sign-in links, (2) question submission receipts, and (3) mentor answer or clarification alerts (with opt-out toggle for non-auth emails).</li>
+              <li><strong>Weekly <code>vedabase.io</code> link-health job:</strong> Package a CLI mode inside the same .NET 10 container (<code>--job=link-check</code>), deployed as a <strong>Google Cloud Run Job</strong> triggered weekly by Cloud Scheduler. Validates all active <code>catalog_units</code> against <code>vedabase.io</code> at a maximum of 2 requests/second and records status codes for admin review.</li>
+              <li><strong>Account deletion:</strong> Hard-deletes private notes, bookmarks, reading progress, auth tokens, and private questions, while anonymizing any previously published public Q&amp;As (<code>user_id = NULL</code>, display name replaced with <code>&ldquo;A Seeker&rdquo;</code>).</li>
+            </ul>
+            <p class="fr-sublabel">Acceptance Criteria</p>
+            <ul>
+              <li>Email provider timeouts or errors degrade gracefully without throwing unhandled 500 errors on user actions.</li>
+              <li>Cloud Run Job exits cleanly with status 0 and logs any non-200 <code>vedabase.io</code> URLs in <code>catalog_units</code> without interrupting live site traffic.</li>
+              <li>Deleted user accounts can no longer sign in, and no private notes or personal identifiers remain in database tables.</li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- Section 5 -->
+        <section id="sec-screens">
+          <h2>5. Key Screens &amp; Responsive Behavior</h2>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Screen &amp; Route</th>
+                  <th>Mobile Layout (360 px&ndash;639 px)</th>
+                  <th>Desktop Layout (1024 px and wider)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Landing &amp; 18-Chapter Index</strong><br><code>/</code></td>
+                  <td>Single-column intro + 1- or 2-column chapter cards with Q&amp;A counts and BBT attribution footer</td>
+                  <td>Centered header + 3-column chapter grid (Chapters 1&ndash;18) with quick jump selector and BBT footer</td>
+                </tr>
+                <tr>
+                  <td><strong>Reader Dashboard</strong><br><code>/dashboard</code></td>
+                  <td>Prominent <strong>Continue Reading</strong> card at top, stacked progress summary, bookmarks list, and <strong>My Questions</strong> status</td>
+                  <td>Two-column layout: <strong>Continue Reading</strong> + chapter completion grid on left; recent bookmarks and <strong>My Questions</strong> on right</td>
+                </tr>
+                <tr>
+                  <td><strong>Reading Workspace</strong><br><code>/bg/{chapter}/{verse}</code></td>
+                  <td>Single-column stack: verse header, full-width <strong>Read on Vedabase.io</strong> button, Prev/Next bar, <strong>Mark as Read</strong> toggle, and tabbed switcher for <strong>Q&amp;As</strong> vs. <strong>My Notes</strong></td>
+                  <td>Collapsible chapter/verse sidebar on left; verse header, <strong>Read on Vedabase.io</strong>, and verified Q&amp;As in main pane; persistent personal note editor in right pane</td>
+                </tr>
+                <tr>
+                  <td><strong>Public Verse Q&amp;A Page</strong><br><code>/verses/{canonicalId}</code></td>
+                  <td>Full-width readable Q&amp;A cards with wrapped cross-reference verse chips and outbound <code>vedabase.io</code> button</td>
+                  <td>Centered reading column (max-width 760 px) for comfortable line length with sticky verse-reference card</td>
+                </tr>
+                <tr>
+                  <td><strong>Ask a Question</strong><br><code>/ask?verse={canonicalId}</code></td>
+                  <td>Full-screen mobile form with large radio cards for the 3 privacy choices and sticky Submit button</td>
+                  <td>Centered modal or focused single-column form with inline privacy explanations</td>
+                </tr>
+                <tr>
+                  <td><strong>Personal Notebook</strong><br><code>/notes</code></td>
+                  <td>Search input + horizontal filter chips (chapter/tag) + stacked note cards with tap-to-edit drawer</td>
+                  <td>Filter sidebar on left (chapters and tags) + searchable list and inline note preview/editor on right + Export button</td>
+                </tr>
+                <tr>
+                  <td><strong>Mentor Moderation</strong><br><code>/moderation</code></td>
+                  <td>Status filter dropdown + card list opening into tabbed Raw / Public Redacted / Answer views</td>
+                  <td>Split-pane inbox: filterable pending queue on left; side-by-side raw vs. redacted draft, answer editor, and audit log drawer on right</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- Section 6 -->
+        <section id="sec-data">
+          <h2>6. Core Data Model (Neon PostgreSQL ERD Specification)</h2>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Table</th>
+                  <th>Primary Columns &amp; Constraints</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code>users</code></td>
+                  <td><code>id</code> (UUID PK), <code>email</code> (UNIQUE), <code>display_name</code>, <code>role</code> (<code>reader</code> | <code>mentor</code> | <code>admin</code>), <code>email_notifications_enabled</code>, <code>created_at</code></td>
+                </tr>
+                <tr>
+                  <td><code>magic_link_tokens</code></td>
+                  <td><code>id</code> (UUID PK), <code>email</code>, <code>token_hash</code> (UNIQUE), <code>expires_at</code>, <code>used_at</code> (nullable), <code>created_at</code></td>
+                </tr>
+                <tr>
+                  <td><code>data_protection_keys</code></td>
+                  <td>Standard EF Core <code>DataProtectionKey</code> table (<code>id</code>, <code>friendly_name</code>, <code>xml</code>) for stateless Cloud Run cookie signing</td>
+                </tr>
+                <tr>
+                  <td><code>catalog_units</code></td>
+                  <td><code>canonical_id</code> (PK, e.g. <code>BG.1.16-18</code>), <code>book_code</code> (<code>BG</code>), <code>chapter</code> (1&ndash;18), <code>verse_label</code>, <code>sort_order</code>, <code>vedabase_path</code> (UNIQUE), <code>last_verified_at</code>, <code>last_http_status</code></td>
+                </tr>
+                <tr>
+                  <td><code>user_reading_state</code></td>
+                  <td><code>user_id</code> (UUID PK/FK), <code>last_viewed_canonical_id</code> (FK), <code>updated_at</code></td>
+                </tr>
+                <tr>
+                  <td><code>user_verse_progress</code></td>
+                  <td><code>user_id</code> (UUID FK), <code>canonical_id</code> (FK), <code>completed_at</code>, PK(<code>user_id</code>, <code>canonical_id</code>)</td>
+                </tr>
+                <tr>
+                  <td><code>verse_notes</code></td>
+                  <td><code>id</code> (UUID PK), <code>user_id</code> (FK), <code>canonical_id</code> (FK), <code>body_markdown</code>, <code>tags</code> (text array), <code>is_bookmarked</code>, <code>updated_at</code></td>
+                </tr>
+                <tr>
+                  <td><code>verse_questions</code></td>
+                  <td><code>id</code> (UUID PK), <code>user_id</code> (FK nullable on account deletion), <code>canonical_id</code> (FK), <code>raw_title</code>, <code>raw_body</code>, <code>public_title</code> (nullable), <code>public_body</code> (nullable), <code>privacy_level</code> (<code>public_attributed</code> | <code>public_anonymous</code> | <code>private_only</code>), <code>status</code> (<code>pending</code> | <code>in_review</code> | <code>needs_clarification</code> | <code>answered_private</code> | <code>published</code> | <code>archived</code>), <code>created_at</code> &mdash; <strong>DB CHECK:</strong> <code>NOT (privacy_level = 'private_only' AND status = 'published')</code></td>
+                </tr>
+                <tr>
+                  <td><code>verse_answers</code></td>
+                  <td><code>id</code> (UUID PK), <code>question_id</code> (FK UNIQUE), <code>author_user_id</code> (FK), <code>author_display_name</code>, <code>answer_body</code>, <code>cited_canonical_ids</code> (text array), <code>published_at</code>, <code>updated_at</code></td>
+                </tr>
+                <tr>
+                  <td><code>moderation_audit_logs</code></td>
+                  <td><code>id</code> (UUID PK), <code>actor_user_id</code> (FK), <code>entity_type</code>, <code>entity_id</code>, <code>action</code>, <code>diff_summary</code>, <code>created_at</code></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- Section 7 -->
+        <section id="sec-adrs">
+          <h2>7. Architecture Decision Records (ADRs)</h2>
+          <div class="adr-grid">
+            <div class="adr-card">
+              <h4>ADR-001: Zero BBT Text Storage &amp; Outbound Deep Linking</h4>
+              <p>Prohibits scraping, caching, or proxying BBT translations or purports; mandates verified outbound <code>vedabase.io</code> paths only.</p>
+            </div>
+            <div class="adr-card">
+              <h4>ADR-002: ASP.NET Core 10 (LTS) Razor Pages + Tailwind CSS on Google Cloud Run</h4>
+              <p>Selects stateless server-rendered Razor Pages (avoiding Blazor Server WebSockets) packaged in a multi-stage Linux Docker image with Neon Postgres via EF Core 10 + Npgsql (pooled connection string at runtime, direct connection string for migrations) and Data Protection keys persisted in Postgres.</p>
+            </div>
+            <div class="adr-card">
+              <h4>ADR-003: Firebase Hosting Single-Cookie (<code>__session</code>) Auth &amp; CSRF Pattern</h4>
+              <p>Enforces <code>__session</code> as the sole browser cookie for auth (with <code>Cache-Control: private</code> on authenticated pages), uses passwordless magic links to avoid OAuth correlation cookies, and validates CSRF via <code>Origin</code>/<code>Sec-Fetch-Site</code> + session-bound form tokens instead of a second antiforgery cookie.</p>
+            </div>
+            <div class="adr-card">
+              <h4>ADR-004: DNS-Only Outbound Email &amp; Human-Only Q&amp;A Integrity</h4>
+              <p>Authenticates <code>study.sankarshandas.com</code> for outbound transactional sending via Resend SPF/DKIM/DMARC records without mailbox hosting on <code>sankarshandas.com</code>, prohibits LLM-generated spiritual answers, and enforces DB-level privacy isolation on <code>private_only</code> questions.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Section 8 -->
+        <section id="sec-nfr">
+          <h2>8. Non-Functional Requirements, Deployment &amp; Release Quality Gate</h2>
+
+          <h3>Deployment Topology &amp; Budget</h3>
+          <ul>
+            <li><strong>Domain &amp; CDN:</strong> <code>study.sankarshandas.com</code> DNS pointed to Firebase Hosting (<code>A</code>/<code>TXT</code> verification records), rewriting all dynamic routes (<code>**</code>) to the Google Cloud Run service in a matching US region alongside Neon Postgres (for example, <code>us-east1</code> / Neon <code>us-east-1</code>).</li>
+            <li><strong>Secrets &amp; Config:</strong> Neon connection string, Resend API key, and Turnstile secret stored in Google Secret Manager and mounted into Cloud Run as environment variables.</li>
+            <li><strong>Target Cost:</strong> $0/month during closed beta (Cloud Run free tier + Firebase Hosting Spark + Neon Free + Resend Free + Turnstile Free); approximately $20&ndash;$25/month in early production if enabling Neon Launch and <code>min-instances = 1</code>.</li>
+          </ul>
+
+          <h3>Performance &amp; Accessibility</h3>
+          <ul>
+            <li>Public pages return Time to First Byte under 400 ms (warm) and achieve Lighthouse Mobile Performance and Accessibility scores of at least 90.</li>
+            <li>WCAG 2.1 AA compliance, full keyboard navigation, zero horizontal scroll from 360 px upward, and persistent Standard / Large font-size toggle.</li>
+          </ul>
+
+          <h3>Release Quality Gate (Definition of Done)</h3>
+          <ol>
+            <li>100% of BG <code>catalog_units</code> (Chapters 1&ndash;18) pass automated HTTP 200 verification against <code>vedabase.io</code> via the Cloud Run Job.</li>
+            <li>End-to-end login, note save, and question submission verified specifically <strong>through the live Firebase Hosting domain</strong> (confirming <code>__session</code> cookie retention and CSRF validation under Firebase&rsquo;s proxy).</li>
+            <li>Responsive QA passes on iOS Safari, Android Chrome, and desktop browsers across 360 px, 768 px, and 1280 px viewports.</li>
+            <li>Automated negative test suite passes for private-note isolation, <code>private_only</code> publish block, anonymous PII stripping, RBAC 401/403 enforcement, and submission rate limits.</li>
+            <li>Two-week closed beta with 15&ndash;30 readers and at least 1&ndash;2 designated <code>Mentor</code> accounts completes with zero P0/P1 defects.</li>
+          </ol>
+        </section>
+
+        <footer class="doc-footer">
+          <div><strong>Document:</strong> <code>study.sankarshandas.com</code> Phase 1 PRD &middot; Version 1.3 (Implementation-Ready)</div>
+          <div><strong>Copyright Boundary Note:</strong> All <em>Bhagavad Gita As It Is</em> texts referenced by this platform open externally on <code>vedabase.io</code> and remain copyright of The Bhaktivedanta Book Trust.</div>
+        </footer>
+      </article>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      var fontBtn = document.getElementById('fontToggle');
+      var root = document.documentElement;
+
+      if (localStorage.getItem('prd-large-text') === 'true') {
+        root.classList.add('large-text');
+        fontBtn.setAttribute('aria-pressed', 'true');
+      }
+
+      fontBtn.addEventListener('click', function () {
+        var isLarge = root.classList.toggle('large-text');
+        fontBtn.setAttribute('aria-pressed', String(isLarge));
+        localStorage.setItem('prd-large-text', String(isLarge));
+      });
+
+      var tocLinks = Array.prototype.slice.call(document.querySelectorAll('#tocList a[href^="#"]'));
+      var targets = tocLinks
+        .map(function (link) {
+          var id = link.getAttribute('href').slice(1);
+          var el = document.getElementById(id);
+          return el ? { link: link, el: el } : null;
+        })
+        .filter(Boolean);
+
+      function updateActiveToc() {
+        var scrollPos = window.scrollY + 110;
+        var current = targets[0];
+        for (var i = 0; i < targets.length; i++) {
+          if (targets[i].el.offsetTop <= scrollPos) {
+            current = targets[i];
+          }
+        }
+        tocLinks.forEach(function (l) { l.classList.remove('active'); });
+        if (current) {
+          current.link.classList.add('active');
+        }
+      }
+
+      window.addEventListener('scroll', updateActiveToc, { passive: true });
+      updateActiveToc();
+    })();
+  </script>
+</body>
+</html>
